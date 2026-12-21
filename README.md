@@ -1,0 +1,30 @@
+# João Pedro Gurgel
+
+Portfólio em português feito com JavaScript, Three.js, Canvas 2D e Web Audio. A página usa recursos locais. Não precisa de chaves de API, banco de dados ou serviços de terceiros.
+
+## Executar
+
+Use Node.js 22.12 ou mais recente e npm. Na pasta do projeto, execute `npm ci` e depois `npm run dev`. Abra o endereço HTTP impresso no terminal.
+
+## GitHub e Vercel
+
+Importe o repositório no painel da Vercel e use a raiz do projeto. O arquivo `vercel.json` seleciona Vite, executa `npm run build` e publica `dist`. Não são necessárias variáveis de ambiente. Com o GitHub conectado, a Vercel publica as atualizações da branch de produção.
+
+## Versão offline
+
+Use `npm run offline` para criar `Joao-Pedro-Gurgel.html`. Abra o arquivo direto no navegador. As fontes, os scripts e as imagens estão incorporados.
+
+## Conteúdo
+
+- A apresentação e as listas de cursos e trilhas estão em `index.html`.
+- As áreas e tecnologias ficam em `src/content.js`. O conjunto `knowledge` identifica os itens em Conhecimentos. A classificação inicial usa Python com base no curso informado. Os demais itens estão no grupo Em estudo. Para mudar um item de grupo, inclua ou remova o nome exato nesse conjunto.
+- Os estilos e os pontos de ajuste para telas menores estão em `src/style.css`.
+- O arquivo `src/main.js` controla a navegação, o áudio e o globo de partículas. A abertura e a interação com as esculturas ficam em `src/scene.js`, e a geometria e os reflexos estão em `src/sculpture.js`.
+
+## Interação
+
+A abertura é exibida uma vez por sessão da aba. O botão Pular intro e a tecla Esc encerram a abertura. A opção Rever intro permite reproduzi-la de novo. O site respeita a preferência de movimento reduzido e só reproduz som se o visitante ativá-lo.
+
+Arraste a escultura ou use as setas do teclado com a escultura em foco. Um clique duplo ou Enter restaura a posição. Em dispositivos com renderização por software, o modelo 3D é ativado sob demanda. Sem WebGL 2, a página utiliza as imagens das três esculturas de `public/art`.
+
+As licenças das bibliotecas visuais e fontes distribuídas acompanham o projeto em `public/licenses`.
