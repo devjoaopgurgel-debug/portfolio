@@ -31,7 +31,7 @@ As licenças das bibliotecas visuais e fontes distribuídas acompanham o projeto
 
 ## Formação e abertura
 
-As sete semanas são uma sugestão de estudo. Os cursos de João têm referências externas independentes. Para publicar uma data ou certificado confirmado, preencha `period` e `verification` (URL pública HTTPS) em `credentials` no arquivo `src/content.js`. Os campos vazios ficam ocultos.
+A trilha sugerida “Agenda inteligente” reúne sete desafios de estudo com referências externas e uma demonstração da agenda comercial. Os dois cursos de João aparecem separadamente.
 
 A sequência inicial é desenhada em `src/portal.js`. Acesse `/?intro=1` para repetir a abertura, respeitando as preferências de redução de movimento. A opção “Rever intro” permite iniciá-la manualmente.
 

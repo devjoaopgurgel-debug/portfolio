@@ -73,59 +73,73 @@ for (const [group, name] of ['Conhecimentos', 'Em estudo'].entries()) {
 selectTech(options.querySelector('button'))
 
 const reading = [
-  ['Lógica de Programação', 'CS50x · Introduction to Computer Science', 'https://cs50.harvard.edu/x/'],
   [
+    'Horários sem conflito',
+    'Lógica de Programação',
+    'Detectar quando dois compromissos se sobrepõem, mesmo que comecem em horários diferentes.',
+    'CS50x · Introduction to Computer Science',
+    'https://cs50.harvard.edu/x/',
+  ],
+  [
+    'A semana em uma tela',
     'Fundamentos de Desenvolvimento Web',
+    'Desenhar uma visão semanal que se transforme em lista no celular.',
     'Aprendendo desenvolvimento web · MDN',
     'https://developer.mozilla.org/pt-BR/docs/Learn_web_development',
   ],
   [
+    'Da agenda ao relatório',
     'Bancos de Dados e SQL',
+    'Consultar os compromissos de cada dia e contar quantos ainda estão pendentes.',
     'CS50 · Introduction to Databases with SQL',
     'https://cs50.harvard.edu/sql/',
   ],
   [
+    'Calendários conectados',
     'Integração de Sistemas e APIs',
+    'Sincronizar alterações de horário pela API sem duplicar eventos.',
     'FastAPI · Tutorial e guia de usuário',
     'https://fastapi.tiangolo.com/pt/tutorial/',
   ],
   [
+    'Lembretes na hora certa',
     'Automação de Processos Empresariais',
+    'Programar um lembrete em Python e cancelar o envio se a reunião for desmarcada.',
     'Automate the Boring Stuff with Python',
     'https://automatetheboringstuff.com/',
   ],
   [
+    'Da reunião à tarefa',
     'Inteligência Artificial Generativa',
+    'Transformar anotações de uma reunião simulada em tarefas para revisão.',
     'LLM Course · Introdução',
     'https://huggingface.co/learn/llm-course/pt/chapter1/1',
   ],
-  ['Engenharia de Prompts', 'Prompt Engineering Guide', 'https://www.promptingguide.ai/pt'],
+  [
+    'Um assistente que pergunta',
+    'Engenharia de Prompts',
+    'Testar instruções para que o assistente peça uma data quando o pedido não indicar um prazo.',
+    'Prompt Engineering Guide',
+    'https://www.promptingguide.ai/pt',
+  ],
 ]
 document.querySelector('#reading').innerHTML = reading
   .map(
-    ([topic, title, href], i) => `
-  <li><a href="${href}" target="_blank" rel="noopener noreferrer">
-  <span class="week" aria-label="Semana ${i + 1}">0${i + 1}</span><span>${topic}<small>${title}</small></span>
-  <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>`,
+    ([name, topic, challenge, title, href], i) => `
+  <li>
+    <details ${i === 0 ? 'open' : ''}>
+      <summary>
+        <span class="week" aria-label="Semana ${i + 1}">0${i + 1}</span>
+        <strong>${name}<small>${topic}</small></strong>
+        <i aria-hidden="true"></i>
+      </summary>
+      <div>
+        <p>${challenge}</p>
+        <a href="${href}" target="_blank" rel="noopener noreferrer">${title}
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </details>
+  </li>`,
   )
   .join('')
-
-// Publish only the supplied dates and public verification links.
-const credentials = [
-  { course: 'python', period: '', verification: '' },
-  { course: 'ia', period: '', verification: '' },
-]
-for (const { course, period, verification } of credentials) {
-  const info = document.querySelector('#' + course + ' .course-info')
-  if (period) {
-    const dates = document.createElement('small')
-    dates.textContent = period
-    info.prepend(dates)
-  }
-  if (verification.startsWith('https://')) {
-    const certificate = info.querySelector('a').cloneNode(true)
-    certificate.href = verification
-    certificate.firstChild.textContent = 'Ver certificado'
-    info.append(certificate)
-  }
-}

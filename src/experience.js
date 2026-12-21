@@ -35,6 +35,9 @@ const projects = [
   },
 ]
 
+document.querySelector('#try-agenda').onclick = () =>
+  showDemo(projects.find((project) => project.art === 'calendar'))
+
 const history = document.querySelector('#history')
 const drawing = document.querySelector('.drawing')
 history.innerHTML = projects
