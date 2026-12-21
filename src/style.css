@@ -359,29 +359,13 @@ article img {
   object-fit: cover;
   transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.25, 1);
 }
-article button svg {
-  position: absolute;
-  bottom: 18px;
-  right: 18px;
-  color: white;
-  width: 40px;
-  height: 40px;
-  padding: 10px;
-  border-radius: 100%;
-  background: #000b;
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-article button:is(:hover, :focus-visible) svg {
-  opacity: 1;
-}
 article button:hover img {
   transform: scale(1.035);
 }
 article > div {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   margin: 24px 0 14px;
 }
@@ -617,14 +601,6 @@ dialog::backdrop {
   }
   article > div {
     margin-top: 19px;
-  }
-  article button svg {
-    opacity: 1;
-    bottom: 12px;
-    right: 12px;
-    width: 33px;
-    height: 33px;
-    padding: 8px;
   }
   article > span {
     margin-top: 10px;
@@ -1203,13 +1179,64 @@ dialog::backdrop {
   color: #9fb8de;
   text-align: right;
 }
-.try {
+.feature {
+  grid-column: 1 / -1;
+}
+.feature img {
+  aspect-ratio: 2/1;
+}
+article button[data-demo] {
+  cursor: pointer;
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+.stack li {
+  font-size: 13px;
+  color: #a9b8d0;
+  background: #10151d;
+  border-radius: 20px;
+  padding: 6px 12px;
+}
+nav a {
+  position: relative;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform 0.35s;
+}
+nav a[data-here]::after {
+  transform: none;
+}
+article .try {
   width: fit-content;
-  margin-top: 20px;
+  flex: none;
+  overflow: visible;
+  cursor: pointer;
   padding: 11px 18px;
   border: 1px solid #454545;
   border-radius: 40px;
   font-size: 15px;
+}
+.try svg {
+  all: unset;
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
 }
 .try:hover {
   border-color: var(--warm);
@@ -1240,7 +1267,7 @@ article {
 .hello {
   float: right;
   position: relative;
-  width: clamp(200px, 23vw, 370px);
+  width: clamp(200px, 20vw, 300px);
   margin: 0 3% 40px 40px;
 }
 .hello img {
@@ -1336,6 +1363,12 @@ footer .links {
   }
   .meet .label {
     top: 92px;
+  }
+  nav a::after {
+    display: none;
+  }
+  nav a[data-here] {
+    color: var(--blue);
   }
   .hello {
     float: none;

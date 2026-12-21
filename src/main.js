@@ -22,20 +22,24 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-const cards = [...document.querySelectorAll(".gallery article")];
+// Screens of the launch page, shown in the lightbox.
+const shots = [
+  [new URL("./images/launch-1.webp", import.meta.url).href, "Abertura"],
+  [new URL("./images/launch-2.webp", import.meta.url).href, "O problema"],
+  [new URL("./images/launch-3.webp", import.meta.url).href, "A solução"],
+];
 const dialog = $("dialog");
 let index = 0;
 function view(i) {
-  index = (i + cards.length) % cards.length;
-  const item = cards[index],
-    image = item.querySelector("img");
-  $("dialog img").src = image.src;
-  $("dialog img").alt = image.alt;
-  $("#title").textContent = item.querySelector("h3").textContent;
+  index = (i + shots.length) % shots.length;
+  const [src, title] = shots[index];
+  $("dialog img").src = src;
+  $("dialog img").alt = "Página de lançamento: " + title;
+  $("#title").textContent = `${title} · ${index + 1}/${shots.length}`;
 }
-cards.forEach((card, i) => {
-  card.querySelector("button").onclick = () => {
-    view(i);
+document.querySelectorAll(".zoom").forEach((button) => {
+  button.onclick = () => {
+    view(0);
     dialog.showModal();
   };
 });
@@ -89,19 +93,42 @@ if ("IntersectionObserver" in window) {
   introDone.then(() => reveals.forEach((el) => io.observe(el)));
 } else reveals.forEach((el) => el.classList.add("shown"));
 
-// The agenda demo opens over the page; without JS the link still works.
-const demo = $(".demo"),
-  frame = $(".demo iframe");
-$(".try").onclick = (e) => {
-  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-  e.preventDefault();
-  if (!frame.src) frame.src = e.currentTarget.href;
+// Interactive projects open over the page; without JS the links still work.
+// The frame is created on open and removed on close, so nothing keeps running.
+const demo = $(".demo");
+function openDemo(url, title) {
+  demo.querySelector("iframe")?.remove();
+  const frame = document.createElement("iframe");
+  frame.title = title;
+  frame.src = url;
+  demo.append(frame);
   demo.showModal();
-};
+}
+document.querySelectorAll("[data-demo], a.try").forEach((el) => {
+  el.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const title = el.closest("article").querySelector("h3").textContent;
+    openDemo(el.dataset.demo || el.href, title);
+  });
+});
+demo.onclose = () => demo.querySelector("iframe")?.remove();
 $(".demo button").onclick = () => demo.close();
 demo.onclick = (e) => {
   if (e.target === demo) demo.close();
 };
+
+// The menu marks the section being read.
+const spy = new IntersectionObserver(
+  (entries) => {
+    for (const e of entries)
+      nav
+        .querySelector(`[href="#${e.target.id}"]`)
+        ?.toggleAttribute("data-here", e.isIntersecting);
+  },
+  { rootMargin: "-45% 0px -54% 0px" },
+);
+document.querySelectorAll("section[id], footer[id]").forEach((s) => spy.observe(s));
 
 // Header gains a backdrop once the page scrolls; the portrait opens like a
 // shutter while its section is pinned.

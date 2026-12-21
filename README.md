@@ -11,7 +11,8 @@ O comando `npm run offline` produz o arquivo independente `Joao-Pedro-Gurgel.htm
 ## Conteúdo e imagens
 
 - A apresentação, os contatos, os projetos e os cursos ficam em `index.html`. Os meses indicam atividade nos projetos. O link da formação leva à Escola Virtual da Fundação Bradesco.
-- A galeria em `src/images` usa capturas reais da página de lançamento (sem logo) e do interior da máquina 3D. A agenda e o painel são recriações com dados de exemplo.
+- A máquina 3D (`src/machine`, página `maquina/`) é o modelo real do simulador, sem marca, login ou rede. É compilada separadamente para não pesar na página principal.
+- As capturas em `src/images` são da página de lançamento e da agenda recriada.
 - `public/agenda/index.html` é uma recriação independente da agenda. Começa vazia, não se conecta a nenhum sistema e guarda tudo só na memória da página.
 - Os retratos em `src/portraits` são apenas recortados, sem retoques. Um abre com a rolagem em Sobre mim, o outro fica no Contato.
 - A abertura (`src/intro.js` e `src/intro3d.js`) forma a escultura com partículas em Three.js e atravessa o anel. Aparece uma vez por sessão e pode ser pulada com o botão, um clique, Esc ou Enter. Com movimento reduzido, toca uma versão curta sem o mergulho da câmera. Use `?intro` para rever e `?introAt=3.2` para congelar um instante.

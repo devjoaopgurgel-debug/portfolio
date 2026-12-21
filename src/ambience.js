@@ -2,6 +2,7 @@
 const controls = document.querySelectorAll(".audio-toggle");
 const AudioEngine = window.AudioContext || window.webkitAudioContext;
 const preference = "jg-muted";
+const VOLUME = 1.9;
 let context,
   master,
   timer,
@@ -73,7 +74,7 @@ function refresh() {
   clearInterval(timer);
   if (!master) return;
   master.gain.setTargetAtTime(
-    playing ? 0.42 : 0,
+    playing ? VOLUME : 0,
     context.currentTime,
     playing ? 0.12 : 0.012,
   );
@@ -90,7 +91,13 @@ function start() {
       context = new AudioEngine();
       master = context.createGain();
       master.gain.value = 0;
-      master.connect(context.destination);
+      // The limiter lets the pad play loud without clipping.
+      const limiter = context.createDynamicsCompressor();
+      limiter.threshold.value = -9;
+      limiter.ratio.value = 12;
+      limiter.attack.value = 0.01;
+      limiter.release.value = 0.3;
+      master.connect(limiter).connect(context.destination);
       context.onstatechange = refresh;
     }
     // Some browsers leave resume() pending until playback is explicitly requested.
@@ -123,5 +130,16 @@ if (AudioEngine) {
     if (e.persisted) start();
   });
   addEventListener("pagehide", pause);
+  // Browsers only allow sound after a gesture, so the first one starts it.
+  const first = (e) => {
+    if (e.target.closest?.(".audio-toggle")) return;
+    start();
+    if (context?.state === "running") gestures("removeEventListener");
+  };
+  const gestures = (method) =>
+    ["click", "keydown", "touchend"].forEach((type) =>
+      window[method](type, first, { passive: true }),
+    );
+  gestures("addEventListener");
   start();
 } else controls.forEach((el) => (el.hidden = true));
