@@ -89,22 +89,35 @@ if ("IntersectionObserver" in window) {
   introDone.then(() => reveals.forEach((el) => io.observe(el)));
 } else reveals.forEach((el) => el.classList.add("shown"));
 
-// Header gains a backdrop once the page scrolls; photos drift with depth.
+// The agenda demo opens over the page; without JS the link still works.
+const demo = $(".demo"),
+  frame = $(".demo iframe");
+$(".try").onclick = (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (!frame.src) frame.src = e.currentTarget.href;
+  demo.showModal();
+};
+$(".demo button").onclick = () => demo.close();
+demo.onclick = (e) => {
+  if (e.target === demo) demo.close();
+};
+
+// Header gains a backdrop once the page scrolls; the portrait opens like a
+// shutter while its section is pinned.
 const header = $("header");
-const photos = [...document.querySelectorAll(".photo")];
+const meet = $(".meet");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let ticking = false;
 function onScroll() {
   ticking = false;
   header.classList.toggle("scrolled", scrollY > 40);
-  if (still.matches || innerWidth < 900)
-    return photos.forEach((el) => el.style.removeProperty("--shift"));
-  for (const [i, el] of photos.entries()) {
-    const box = el.getBoundingClientRect();
-    const mid = (box.top + box.height / 2 - innerHeight / 2) / innerHeight;
-    el.style.setProperty("--shift", (mid * (i ? -50 : 12)).toFixed(1) + "px");
-  }
+  const box = meet.getBoundingClientRect();
+  const raw = (innerHeight * 0.55 - box.top) / (box.height - innerHeight * 0.45);
+  const p = still.matches ? 1 : Math.min(1, Math.max(0, raw / 0.85));
+  meet.style.setProperty("--o", (1 - Math.pow(1 - p, 2)).toFixed(4));
 }
+addEventListener("resize", onScroll);
 addEventListener(
   "scroll",
   () => {

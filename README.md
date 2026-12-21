@@ -11,8 +11,9 @@ O comando `npm run offline` produz o arquivo independente `Joao-Pedro-Gurgel.htm
 ## Conteúdo e imagens
 
 - A apresentação, os contatos, os projetos e os cursos ficam em `index.html`. Os meses indicam atividade nos projetos. O link da formação leva à Escola Virtual da Fundação Bradesco.
-- A galeria em `src/images` reúne ilustrações das interfaces com dados de exemplo, uma composição do projeto da bancada e o modelo de reciclagem sem marcas. A imagem de compartilhamento está em `public/capa.jpg`.
-- A seção Sobre mim usa os dois retratos em `src/portraits` (apenas recortados, sem retoques).
-- A abertura em `src/intro.js` forma o nome com partículas em um canvas 2D. Aparece uma vez por sessão, pode ser pulada com o botão, um clique, Esc ou Enter, e é omitida com movimento reduzido.
+- A galeria em `src/images` usa capturas reais da página de lançamento (sem logo) e do interior da máquina 3D. A agenda e o painel são recriações com dados de exemplo.
+- `public/agenda/index.html` é uma recriação independente da agenda. Começa vazia, não se conecta a nenhum sistema e guarda tudo só na memória da página.
+- Os retratos em `src/portraits` são apenas recortados, sem retoques. Um abre com a rolagem em Sobre mim, o outro fica no Contato.
+- A abertura (`src/intro.js` e `src/intro3d.js`) forma a escultura com partículas em Three.js e atravessa o anel. Aparece uma vez por sessão e pode ser pulada com o botão, um clique, Esc ou Enter. Com movimento reduzido, toca uma versão curta sem o mergulho da câmera. Use `?intro` para rever e `?introAt=3.2` para congelar um instante.
 - A escultura em `src/sculpture.js` usa Three.js. Em celulares e computadores com renderização por software, a página carrega primeiro uma imagem do mesmo modelo e ativa o 3D na interação. Setas giram o modelo, Enter restaura a posição. A galeria aceita gestos, setas e Esc.
 - A trilha de `src/ambience.js` usa Web Audio e respeita o bloqueio de reprodução automática e a preferência de silêncio. Licenças de fontes e do Three.js estão em `public/licenses`.

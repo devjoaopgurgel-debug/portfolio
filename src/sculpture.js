@@ -2,19 +2,8 @@ import * as T from "three";
 
 // A stack of brushed metal sheets. The long axis of every cross section turns
 // continuously around the same curved spine, forming a single closed loop.
-export function sculpture(canvas, context) {
-  const renderer = new T.WebGLRenderer({
-    canvas,
-    context,
-    alpha: true,
-    antialias: true,
-  });
-  const scene = new T.Scene();
-  const camera = new T.PerspectiveCamera(26, 1, 0.1, 40);
-  camera.position.z = 14.4;
+export function sculptureGeometry(n = 116, steps = 104) {
   const { sin, cos, PI } = Math;
-  const n = 116,
-    steps = 104;
   const p = [],
     ix = [],
     occlusion = [];
@@ -73,15 +62,26 @@ export function sculpture(canvas, context) {
   geom.setIndex(ix);
   geom.computeVertexNormals();
   geom.center();
-  const surface = new T.ShaderMaterial({
+  return geom;
+}
+
+// Brushed silver with painted studio reflections. The intro fades it in with
+// uOpacity and adds a blue rim light with uGlow.
+export function metalMaterial() {
+  return new T.ShaderMaterial({
     side: T.DoubleSide,
+    uniforms: {
+      uOpacity: { value: 1 },
+      uGlow: { value: 0 },
+      uLight: { value: 1 },
+    },
     vertexShader: `attribute float ao;varying float shadow; varying vec3 N,V;
     void main(){
       vec4 p=modelViewMatrix*vec4(position,1.);
       gl_Position=projectionMatrix*p;
       V=-p.xyz; N=normalMatrix*normal; shadow=ao;
     }`,
-    fragmentShader: `varying vec3 N,V;varying float shadow;
+    fragmentShader: `varying vec3 N,V;varying float shadow;uniform float uOpacity,uGlow,uLight;
     float stripe(float x,float w,float b){return 1.-smoothstep(w-b,w+b,abs(x));}
     void main(){
       vec3 n=normalize(N), v=normalize(V),r=reflect(-v,n);
@@ -99,10 +99,23 @@ export function sculpture(canvas, context) {
       silver+=vec3(.94,.64,.39)*stripe(b+.3,.13,.12)*(.55-.45*r.y);
       silver+=vec3(.65,.53,.39)*stripe(a+.91,.10,.09);
       silver+=vec3(.3,.27,.23)*pow(edge,2.);
-      gl_FragColor=vec4(silver*shadow+vec3(.015),1.);
+      silver+=vec3(.3,.55,1.)*pow(edge,2.5)*uGlow;
+      gl_FragColor=vec4((silver*shadow+vec3(.015))*uLight,uOpacity);
     }`,
   });
-  const mesh = new T.Mesh(geom, surface);
+}
+
+export function sculpture(canvas, context) {
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    context,
+    alpha: true,
+    antialias: true,
+  });
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(26, 1, 0.1, 40);
+  camera.position.z = 14.4;
+  const mesh = new T.Mesh(sculptureGeometry(), metalMaterial());
   scene.add(mesh);
   function resize() {
     const size = Math.min(

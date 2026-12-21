@@ -31,8 +31,8 @@
     <script>
       try {
         if (
-          !sessionStorage.getItem("jpg-intro") &&
-          !matchMedia("(prefers-reduced-motion: reduce)").matches
+          !sessionStorage.getItem("jpg-intro") ||
+          /[?&]intro/.test(location.search)
         )
           document.documentElement.classList.add("intro");
       } catch {}
@@ -52,7 +52,11 @@
     </svg>
     <div id="intro" aria-hidden="true">
       <canvas></canvas>
-      <span class="intro-tag">Tecnologia · IA · Automação</span>
+      <div class="intro-name">
+        <span class="intro-line"><span>João Pedro</span></span>
+        <span class="intro-line"><em>Gurgel</em></span>
+        <span class="intro-tag">Sistemas · IA · Automação</span>
+      </div>
       <div class="intro-foot">
         <span>Portfólio — 2026</span><span class="intro-bar"><i></i></span
         ><span class="intro-count">000</span>
@@ -142,14 +146,14 @@
           ></a>
         </div>
         <div class="gallery">
-          <article data-reveal>
+          <article data-reveal id="lancamento">
             <button
               aria-haspopup="dialog"
               aria-label="Ampliar imagem da página de lançamento"
             >
               <img
                 src="./src/images/launch.webp"
-                alt="Desenho técnico de uma bancada sobre a fotografia de uma oficina"
+                alt="Abertura da página, com o desenho técnico de uma bancada sobre a fotografia de uma oficina"
                 width="1200"
                 height="900"
               /><svg><use href="#expand" /></svg>
@@ -164,16 +168,16 @@
             </p>
             <span>TypeScript · GSAP · Tailwind CSS</span>
           </article>
-          <article data-reveal>
+          <article data-reveal id="simulador">
             <button
               aria-haspopup="dialog"
               aria-label="Ampliar imagem do simulador"
             >
               <img
-                src="./src/images/machine.webp"
-                alt="Vista em três quartos da máquina de reciclagem em 3D"
-                width="1280"
-                height="960"
+                src="./src/images/interior.webp"
+                alt="Interior da máquina de reciclagem em 3D, com placas, fios e câmara de compactação"
+                width="1200"
+                height="900"
               /><svg><use href="#expand" /></svg>
             </button>
             <div>
@@ -186,7 +190,7 @@
             </p>
             <span>React · Three.js · PostgreSQL</span>
           </article>
-          <article data-reveal>
+          <article data-reveal id="agenda">
             <button
               aria-haspopup="dialog"
               aria-label="Ampliar imagem da agenda"
@@ -208,8 +212,12 @@
               e atalhos para atualizar compromissos.
             </p>
             <span>Next.js · TypeScript · PostgreSQL</span>
+            <a class="try" href="./agenda/index.html"
+              >Experimentar versão interativa
+              <svg><use href="#arrow" /></svg
+            ></a>
           </article>
-          <article data-reveal>
+          <article data-reveal id="painel">
             <button
               aria-haspopup="dialog"
               aria-label="Ampliar imagem do painel"
@@ -234,13 +242,14 @@
           </article>
         </div>
         <p class="note">
-          Imagens ilustrativas dos projetos, com dados de exemplo.
+          Página e simulador: capturas reais. Agenda e painel: recriações com dados de exemplo.
         </p>
       </section>
-      <section id="sobre" class="chapter">
-        <div class="about">
-          <div class="photos" data-reveal>
-            <figure class="photo main">
+      <section id="sobre" class="chapter" aria-labelledby="about">
+        <div class="meet">
+          <div class="meet-pin">
+            <span class="label">02 — Sobre mim</span>
+            <figure class="portrait">
               <img
                 src="./src/portraits/01-preta.webp"
                 alt="João Pedro de camisa preta, em frente a uma parede de bambu iluminada"
@@ -249,19 +258,13 @@
                 loading="lazy"
               />
             </figure>
-            <figure class="photo second">
-              <img
-                src="./src/portraits/02-branca.webp"
-                alt="João Pedro sorrindo, de óculos e camiseta branca"
-                width="440"
-                height="550"
-                loading="lazy"
-              />
-            </figure>
+            <h2 id="about">
+              <span>Prazer,</span> <em>João Pedro.</em>
+            </h2>
           </div>
+        </div>
+        <div class="about">
           <div class="story">
-            <span class="label" data-reveal>02 — Sobre mim</span>
-            <h2 data-reveal>Prazer, <em>João Pedro.</em></h2>
             <div class="bio" data-reveal>
               <p>
                 Estou construindo minha trajetória na tecnologia, entre o
@@ -358,23 +361,47 @@
           </a>
         </div>
         <div class="next" data-reveal>
-          <h3>Próximos estudos</h3>
+          <div>
+            <h3>Aprendido na prática</h3>
+            <p>Cada tema, com o projeto em que usei.</p>
+          </div>
           <ul>
-            <li>Lógica de programação</li>
-            <li>Desenvolvimento web</li>
-            <li>Bancos de dados e SQL</li>
-            <li>Integração de sistemas e APIs</li>
-            <li>Automação de processos</li>
-            <li>IA generativa</li>
-            <li>Engenharia de prompts</li>
+            <li>
+              <span>Desenvolvimento web</span><a href="#lancamento">Página de lançamento <svg class="up"><use href="#arrow" /></svg></a>
+            </li>
+            <li>
+              <span>Bancos de dados e SQL</span><a href="#painel">Painel de gestão <svg class="up"><use href="#arrow" /></svg></a>
+            </li>
+            <li>
+              <span>Integração de sistemas e APIs</span><a href="#simulador">Simulador de reciclagem <svg class="up"><use href="#arrow" /></svg></a>
+            </li>
+            <li>
+              <span>Automação de processos</span><a href="#agenda">Agenda comercial <svg class="up"><use href="#arrow" /></svg></a>
+            </li>
+            <li>
+              <span>Lógica de programação</span><a href="#simulador">Simulador de reciclagem <svg class="up"><use href="#arrow" /></svg></a>
+            </li>
+            <li>
+              <span>IA generativa e prompts</span><a href="#inicio">Este portfólio <svg class="up"><use href="#arrow" /></svg></a>
+            </li>
           </ul>
         </div>
       </section>
       <footer class="chapter" id="contato">
+        <figure class="hello" data-reveal>
+          <img
+            src="./src/portraits/02-branca.webp"
+            alt="João Pedro sorrindo, de óculos e camiseta branca"
+            width="440"
+            height="550"
+            loading="lazy"
+          />
+          <figcaption>Bora trocar uma ideia?</figcaption>
+        </figure>
         <span class="label" data-reveal>04 — Contato</span>
         <h2 data-reveal>Vamos <em>conversar?</em></h2>
         <p class="invite" data-reveal>
-          Tem um projeto, uma ideia ou uma vaga? Me chama — respondo rápido.
+          Tem um projeto, uma ideia ou uma vaga? Me chama.
         </p>
         <div class="links">
           <a
@@ -393,6 +420,7 @@
         </div>
         <div class="end">
           <span>© 2026 João Pedro Gurgel</span
+          ><a href="./?intro">Rever abertura</a
           ><button id="share">Compartilhar</button
           ><a href="#inicio"
             >Voltar ao início <svg class="top"><use href="#arrow" /></svg
@@ -415,6 +443,12 @@
           </button>
         </div>
       </div>
+    </dialog>
+    <dialog class="demo" aria-label="Versão interativa da agenda">
+      <button type="button" aria-label="Fechar agenda">
+        <svg><use href="#cross" /></svg>
+      </button>
+      <iframe title="Agenda interativa"></iframe>
     </dialog>
     <script type="module" src="./src/main.js"></script>
   </body>
