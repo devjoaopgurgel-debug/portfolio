@@ -1,41 +1,46 @@
-import * as T from 'three'
+import * as T from "three";
 
 // A stack of brushed metal sheets. The long axis of every cross section turns
 // continuously around the same curved spine, forming a single closed loop.
 export function sculpture(canvas, context) {
-  const renderer = new T.WebGLRenderer({ canvas, context, alpha: true, antialias: true })
-  const scene = new T.Scene()
-  const camera = new T.PerspectiveCamera(26, 1, 0.1, 40)
-  camera.position.z = 14.4
-  const { sin, cos, PI } = Math
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    context,
+    alpha: true,
+    antialias: true,
+  });
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(26, 1, 0.1, 40);
+  camera.position.z = 14.4;
+  const { sin, cos, PI } = Math;
   const n = 116,
-    steps = 104
+    steps = 104;
   const p = [],
     ix = [],
-    occlusion = []
+    occlusion = [];
   const point = (t) => {
-    const r = 1.75 + 0.16 * cos(3 * t + 0.3)
-    return new T.Vector3(r * cos(t), r * sin(t), 0.56 * sin(3 * t - 0.6))
-  }
+    const r = 1.75 + 0.16 * cos(3 * t + 0.3);
+    return new T.Vector3(r * cos(t), r * sin(t), 0.56 * sin(3 * t - 0.6));
+  };
   for (let i = 0; i < n; i++) {
     const t = (i * 2 * PI) / n,
-      c = point(t)
+      c = point(t);
     const tangent = point(t + 0.001)
       .sub(point(t - 0.001))
-      .normalize()
+      .normalize();
     const v = new T.Vector3(0, 0, 1)
       .cross(tangent)
       .normalize()
-      .applyAxisAngle(tangent, 1.5 * t + 0.52)
-    const w = tangent.clone().cross(v)
-    const base = p.length / 3
+      .applyAxisAngle(tangent, 1.5 * t + 0.52);
+    const w = tangent.clone().cross(v);
+    const base = p.length / 3;
     for (let j = 0; j < steps; j++) {
-      const angle = (j * 2 * PI) / steps
-      const rect = (x) => Math.sign(x) * Math.pow(Math.abs(x), 0.77)
+      const angle = (j * 2 * PI) / steps;
+      const rect = (x) => Math.sign(x) * Math.pow(Math.abs(x), 0.77);
       const x = rect(cos(angle)) * 1.26,
-        y = rect(sin(angle)) * 0.6
-      const around = v.clone().multiplyScalar(x).addScaledVector(w, y)
-      const half = 0.025 * (1 + around.dot(c) * 0.195)
+        y = rect(sin(angle)) * 0.6;
+      const around = v.clone().multiplyScalar(x).addScaledVector(w, y);
+      const half = 0.025 * (1 + around.dot(c) * 0.195);
       for (const [radius, depth, shade] of [
         [0.06, -1, 0.045],
         [0.87, -1, 0.17],
@@ -52,22 +57,22 @@ export function sculpture(canvas, context) {
             .addScaledVector(around, radius)
             .addScaledVector(tangent, depth * half)
             .toArray(),
-        )
-        occlusion.push(shade)
+        );
+        occlusion.push(shade);
       }
       for (let k = 0; k < 7; k++) {
         const a = base + j * 8 + k,
-          b = base + ((j + 1) % steps) * 8 + k
-        ix.push(a, b, a + 1, a + 1, b, b + 1)
+          b = base + ((j + 1) % steps) * 8 + k;
+        ix.push(a, b, a + 1, a + 1, b, b + 1);
       }
     }
   }
-  const geom = new T.BufferGeometry()
-  geom.setAttribute('position', new T.Float32BufferAttribute(p, 3))
-  geom.setAttribute('ao', new T.Float32BufferAttribute(occlusion, 1))
-  geom.setIndex(ix)
-  geom.computeVertexNormals()
-  geom.center()
+  const geom = new T.BufferGeometry();
+  geom.setAttribute("position", new T.Float32BufferAttribute(p, 3));
+  geom.setAttribute("ao", new T.Float32BufferAttribute(occlusion, 1));
+  geom.setIndex(ix);
+  geom.computeVertexNormals();
+  geom.center();
   const surface = new T.ShaderMaterial({
     side: T.DoubleSide,
     vertexShader: `attribute float ao;varying float shadow; varying vec3 N,V;
@@ -96,20 +101,23 @@ export function sculpture(canvas, context) {
       silver+=vec3(.3,.27,.23)*pow(edge,2.);
       gl_FragColor=vec4(silver*shadow+vec3(.015),1.);
     }`,
-  })
-  const mesh = new T.Mesh(geom, surface)
-  scene.add(mesh)
+  });
+  const mesh = new T.Mesh(geom, surface);
+  scene.add(mesh);
   function resize() {
-    const size = Math.min(canvas.clientWidth * Math.min(devicePixelRatio, 1.8), 1200)
-    renderer.setSize(size, size, false)
+    const size = Math.min(
+      canvas.clientWidth * Math.min(devicePixelRatio, 1.8),
+      1200,
+    );
+    renderer.setSize(size, size, false);
   }
-  resize()
+  resize();
   return {
     resize,
     render(x, y, z, drift = 0) {
-      camera.position.z = 14.4 + Math.min(1, drift * 1.65) * 2.9
-      mesh.rotation.set(x, y, z)
-      renderer.render(scene, camera)
+      camera.position.z = 14.4 + Math.min(1, drift * 1.65) * 2.9;
+      mesh.rotation.set(x, y, z);
+      renderer.render(scene, camera);
     },
-  }
+  };
 }
