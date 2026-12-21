@@ -103,9 +103,29 @@ const reading = [
 ]
 document.querySelector('#reading').innerHTML = reading
   .map(
-    ([topic, title, href]) => `
+    ([topic, title, href], i) => `
   <li><a href="${href}" target="_blank" rel="noopener noreferrer">
-  <span>${topic}<small>${title}</small></span>
+  <span class="week" aria-label="Semana ${i + 1}">0${i + 1}</span><span>${topic}<small>${title}</small></span>
   <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>`,
   )
   .join('')
+
+// Publish only the supplied dates and public verification links.
+const credentials = [
+  { course: 'python', period: '', verification: '' },
+  { course: 'ia', period: '', verification: '' },
+]
+for (const { course, period, verification } of credentials) {
+  const info = document.querySelector('#' + course + ' .course-info')
+  if (period) {
+    const dates = document.createElement('small')
+    dates.textContent = period
+    info.prepend(dates)
+  }
+  if (verification.startsWith('https://')) {
+    const certificate = info.querySelector('a').cloneNode(true)
+    certificate.href = verification
+    certificate.firstChild.textContent = 'Ver certificado'
+    info.append(certificate)
+  }
+}

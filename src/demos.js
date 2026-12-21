@@ -94,7 +94,7 @@ function calendar() {
 
 function layers() {
   sample.innerHTML = `
-    <div class="compare" style="--poster:url('./art/2.webp')">
+    <div class="compare" style="--poster:url('${new URL('./art/2.webp', document.baseURI).href}')">
       <div class="poster revision"><span>V02</span><b>Órbita</b><i></i></div>
       <div class="poster original"><span>V01</span><b>Órbita</b><i></i></div>
       <div class="divider"><span>↔</span></div>

@@ -1,3 +1,4 @@
+import { createPortal, duration } from './portal.js'
 const $ = (s) => document.querySelector(s)
 const stage = $('.stage'),
   art = $('.art'),
@@ -63,6 +64,7 @@ function resize() {
     ctx.fill()
     ctx.shadowBlur = 0
   }
+  if (introStart !== undefined) portal.resize()
   renderer?.resize()
   requestDraw()
 }
@@ -133,66 +135,50 @@ art.onkeydown = (e) => {
   requestDraw()
 }
 
-const ctx = $('#particles').getContext('2d', { willReadFrequently: true })
-const logo = new Path2D(
-  'M15 3H44L34 30Q29 43 16 43H0L4 33H16Q22 33 24 27L29 13H11Z M77 13H59Q52 13 50 19L47 27Q45 33 52 33H62L64 27H54L57 19H78L69 43H49Q31 43 37 26L40 18Q45 3 60 3H80Z',
-)
-const points = []
-for (let j = 0; j < 46; j += 1.12)
-  for (let i = 0; i < 80; i += 1.12) {
-    if (ctx.isPointInPath(logo, i, j))
-      points.push([i - 40, j - 23, Math.random() * Math.PI * 2, Math.random(), Math.random()])
-  }
-function drawIntro(t) {
-  const { width: w, height: h } = ctx.canvas
-  const size = Math.min(w * 0.54, h * 0.33)
-  const out = ease(clamp((t - 1.68) / 0.58))
-  const focus = ease(clamp((t - 0.2) / 1.1))
-  ctx.clearRect(0, 0, w, h)
-  const scale = (size * (1 + out * 1.7 + t * 0.05)) / 80
-  ctx.fillStyle = 'rgba(2,4,10,' + 0.66 * focus * (1 - out) + ')'
-  ctx.fillRect(0, 0, w, h)
-  for (const [i, j, angle, rad, delay] of points) {
-    const fly = 1 - ease(clamp((t - 0.06 - delay * 0.33) / 0.83))
-    const a = angle + fly * 1.5 + t * 0.48
-    const d = (fly + out) * size * (0.5 + rad * 1.02)
-    ctx.fillStyle = delay > 0.7 ? '#639bff' : '#edf5ff'
-    ctx.globalAlpha = (0.52 + rad * 0.48) * (1 - out)
-    const side = Math.max(1.4, scale * (1.08 - fly * 0.76))
-    ctx.fillRect(w / 2 + i * scale + Math.cos(a) * d, h / 2 + j * scale + Math.sin(a) * d, side, side)
-  }
-  ctx.globalAlpha = 1
-  art.style.transform = 'scale(' + (0.55 + 0.32 * focus + 0.35 * out) + ')'
-}
+let portal,
+  replaying = false
 function begin() {
+  replaying = document.activeElement === $('#replay')
   scrollTo({ top: 0, behavior: 'instant' })
   root.classList.add('intro')
   for (const el of document.querySelectorAll('main,header,footer')) el.inert = true
   $('#cinema').focus({ preventScroll: true })
+  portal ??= createPortal($('#particles'))
+  portal.resize()
+  renderer?.resize()
+  index = visible = 0
+  startChange = -Infinity
+  stage.classList.add('signature')
+  $('#number').textContent = '01'
+  $('.counter i').style.transform = 'translateX(0)'
+  if (!renderer) fallback()
+  x = y = 0
   introStart = performance.now()
-  const dpr = Math.min(devicePixelRatio, 1.5, 1450 / innerWidth)
-  ctx.canvas.width = innerWidth * dpr
-  ctx.canvas.height = innerHeight * dpr
+  art.style.transform = 'scale(' + portal.draw(0) + ')'
   reset()
 }
 function finish() {
   if (introStart === undefined) return
   const from = stage.getBoundingClientRect()
-  const zoom = art.style.transform
+  const artSize = art.getBoundingClientRect().width
   introStart = undefined
   root.classList.remove('intro')
+  $('#particles').width = 1
+  $('#particles').height = 1
   art.style.transform = ''
   for (const el of document.querySelectorAll('main,header,footer')) el.inert = false
   try {
-    sessionStorage.setItem('jg-visit', '1')
+    sessionStorage.setItem('jg-visit-v2', '1')
   } catch {}
   const to = stage.getBoundingClientRect()
+  const dx = from.x - to.x + (from.width - to.width) / 2
+  const dy = from.y - to.y + (from.height - to.height) / 2
+  const zoom = 'scale(' + artSize / to.width + ')'
+  renderer?.resize()
+  if (replaying) $('#replay').focus({ preventScroll: true })
   if (!reduced.matches) {
     const options = { duration: 850, easing: 'cubic-bezier(.2,.7,.16,1)' }
-    stage.animate(
-      [{ translate: from.x - to.x + 'px ' + (from.y - to.y) + 'px' }, { translate: '0px 0px' }],
-      options,
-    )
+    stage.animate([{ translate: dx + 'px ' + dy + 'px' }, { translate: '0px 0px' }], options)
     art.animate([{ transform: zoom }, { transform: 'scale(1)' }], options)
   }
   requestDraw()
@@ -205,7 +191,7 @@ window.addEventListener('keydown', (e) => {
 function animate(now) {
   running = false
   let time = introStart === undefined ? null : (now - introStart) / 1000
-  if (time !== null && time > 2.24) {
+  if (time !== null && time > duration) {
     finish()
     time = null
   }
@@ -219,7 +205,7 @@ function animate(now) {
   if (!changed && delta < 1000 / 45 && time === null) return
   changed = false
   lastFrame = now
-  if (time !== null) drawIntro(time)
+  if (time !== null) art.style.transform = 'scale(' + portal.draw(time) + ')'
   tick += reduced.matches ? 0 : Math.min(delta, 50) / 1000
   if (!drag && !reduced.matches) {
     const elapsed = Math.min(delta, 48)
@@ -240,10 +226,11 @@ function animate(now) {
   }
   const swap = Math.sin(Math.PI * change) ** 4
   const tScroll = reduced.matches ? 0 : scroll
-  const spin = time === null ? 0 : 1 - ease(clamp(time / 2.24))
+  const spin = time === null ? 0 : 1 - ease(clamp((time - 1.46) / 1.29))
   const rx = x + 0.105 * Math.sin(tick * 0.46) + spin * 0.8 + tScroll * 0.57
   const ry = y + 0.15 * Math.sin(tick * 0.32) - spin * 1.9 + direction * swap * (change >= 0.5 ? -1 : 1)
   const rz = 0.075 * Math.sin(tick * 0.49) + tScroll * 0.9
+  if (time !== null && time < 1.62) return
   if (renderer) renderer.render(visible, rx, ry, rz, 1 - swap * 0.28, spin, tick)
   else
     canvas.style.transform =

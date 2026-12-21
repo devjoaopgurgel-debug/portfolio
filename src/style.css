@@ -482,7 +482,8 @@ h2 span {
 }
 .intro .stage {
   left: 50%;
-  top: 50%;
+  top: 44.7svh;
+  --size: min(75vw, 68svh);
 }
 .intro .art {
   transform: scale(0.65);
@@ -554,12 +555,12 @@ h3 {
   place-items: center;
 }
 #globe,
-.profile-graphic img {
+.profile-graphic > img {
   position: absolute;
   width: 100%;
   height: auto;
 }
-.profile-graphic img {
+.profile-graphic > img {
   width: 26%;
   filter: drop-shadow(0 4px 24px #335cff88);
 }
@@ -916,16 +917,54 @@ details > div > span:before {
   letter-spacing: -0.02em;
 }
 .course {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  padding: 28px 0;
-  gap: 20px;
+  gap: 12px 18px;
+  padding: 26px 25px;
+  border-radius: 18px;
+  border: 1px solid #84acfc40;
+  background: linear-gradient(110deg, #0c1931, #080c15 74%);
 }
-.course svg {
-  width: 32px;
-  height: 32px;
-  flex: none;
-  color: #618fff;
+.course + .course {
+  margin-top: 18px;
+}
+.course h4 {
+  margin: 0;
+  font:
+    500 clamp(19px, 1.6vw, 30px)/1.22 SpaceGrotesk,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.course > svg {
+  width: 34px;
+  height: 34px;
+  color: #72a5ff;
+}
+.course-info {
+  grid-column: 2;
+}
+.course-info p,
+.course-info small {
+  font-size: clamp(14px, 1.12vw, 18px);
+  margin: 0 0 6px;
+  line-height: 1.45;
+}
+.course-info a {
+  color: #afcfff;
+  gap: 8px;
+  font-size: clamp(14px, 1vw, 18px);
+  justify-content: start;
+  padding: 10px 0;
+}
+.learning li .week {
+  color: #79aaff;
+  font:
+    13px Plex,
+    monospace;
+}
+.learning li a span:nth-child(2) {
+  flex: 1;
 }
 .learning ul {
   padding: 0;
@@ -935,21 +974,12 @@ details > div > span:before {
   margin: -14px 0 20px;
   font-size: clamp(14px, 1.05vw, 20px);
 }
-.course-links {
-  margin-top: 54px;
-}
-.course-links a {
-  border-top: 1px solid var(--line);
-  line-height: 1.45;
-  font-size: clamp(16px, 1.24vw, 24px);
-}
-.course-links a,
 .learning li a {
   padding: 18px 0;
   justify-content: space-between;
   gap: 14px;
 }
-.course-links svg,
+.course-info svg,
 .learning li svg {
   transform: rotate(-45deg);
   color: #79aaff;
@@ -960,7 +990,7 @@ details > div > span:before {
 .learning li a:hover svg {
   translate: 3px -3px;
 }
-.course-links a:hover,
+.course-info a:hover,
 .learning li a:hover {
   color: #9bc3ff;
 }
@@ -1322,8 +1352,11 @@ footer svg {
     font-size: 16px;
   }
   .course {
-    gap: 14px;
-    padding: 20px 0;
+    gap: 12px;
+    padding: 18px;
+  }
+  .course-info {
+    grid-column: 1/-1;
   }
   footer {
     font-size: 12px;
@@ -1528,5 +1561,136 @@ footer svg {
   }
   .drag-hint svg {
     width: 20px;
+  }
+}
+
+/* Paired portraits. Borders and lighting belong to the frame only. */
+.profile-graphic.portraits {
+  aspect-ratio: 1/1.06;
+}
+.portraits #globe {
+  opacity: 0.56;
+  transform: scale(1.16);
+}
+.photos {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+}
+.photos > img,
+.photos button {
+  position: absolute;
+  border: 4px solid #0d1423;
+  box-shadow:
+    0 0 0 1px #bcd6ff55,
+    0 14px 28px #0006;
+  aspect-ratio: 4/5;
+  background: #0d1423;
+}
+.photos > img {
+  left: 4%;
+  top: 1%;
+  width: 74%;
+  border-radius: 20px;
+}
+.photos button {
+  width: 39%;
+  right: 1%;
+  bottom: 0;
+  border-radius: 15px;
+}
+.photos button:hover {
+  transform: translateY(-4px);
+  border-color: #395d9a;
+}
+.photos button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+}
+.photos button span {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 50%;
+  background: #0d1523;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b3d0ff66;
+  color: #d3e1ff;
+  font-size: 22px;
+}
+@media (max-width: 760px) {
+  .profile-graphic.portraits {
+    margin-block: 38px 22px;
+  }
+  .photos > img,
+  .photos button {
+    border-width: 3px;
+  }
+}
+
+.intro .hero {
+  min-height: 0;
+}
+.intro-name {
+  position: absolute;
+  top: calc(45% + min(32vw, 29svh));
+  width: 100%;
+  text-align: center;
+  font:
+    500 clamp(16px, min(4.6vw, 4svh), 44px)/1.2 SpaceGrotesk,
+    sans-serif;
+  color: #f0f6ff;
+  opacity: 0;
+  text-shadow: 0 0 26px #649fff88;
+}
+#cinema:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #103eab, #87ceff);
+  transform-origin: left;
+}
+.intro #cinema:after {
+  animation: travel 3.25s linear;
+}
+@keyframes travel {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+#cinema button {
+  background: #050a16da;
+  backdrop-filter: blur(14px);
+  border: 1px solid #aacaff50;
+  color: white;
+}
+#cinema .audio-toggle {
+  width: auto;
+  white-space: nowrap;
+  padding: 0 16px;
+  border-radius: 28px;
+}
+#cinema button:hover {
+  background: #18325a;
+}
+@media (max-width: 380px) {
+  #cinema button {
+    padding: 0 12px;
+    gap: 8px;
+    height: 43px;
+    font-size: 13px;
   }
 }
