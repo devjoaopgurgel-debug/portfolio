@@ -190,27 +190,27 @@
             </div>
             <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>
           </article>
-          <article data-reveal id="lancamento">
-            <button class="zoom" aria-haspopup="dialog" aria-label="Ver imagens da página de lançamento">
+          <article data-reveal id="crava">
+            <button data-demo="https://cravabr.vercel.app/" aria-haspopup="dialog" aria-label="Abrir o site da Crava">
               <img
-                src="./src/images/launch-1.webp"
+                src="./src/images/crava.webp"
                 loading="lazy"
-                alt="Abertura da página, com o desenho técnico de uma bancada sobre a fotografia de uma oficina"
+                alt="Abertura do site da Crava: “Se não tá cravado, não produz.”"
                 width="1400"
                 height="1050"
               />
             </button>
             <div>
-              <h3>Página de lançamento</h3>
-              <button type="button" class="try zoom" aria-haspopup="dialog">
-                Veja as telas <svg><use href="#arrow" /></svg>
-              </button>
+              <h3>Crava</h3>
+              <a class="try" href="https://cravabr.vercel.app/" aria-haspopup="dialog"
+                >Experimente <svg><use href="#arrow" /></svg
+              ></a>
             </div>
             <ul class="stack"><li>Next.js</li><li>GSAP</li><li>Tailwind CSS</li></ul>
           </article>
         </div>
         <p class="note">
-          Projetos reais, mostrados sem o nome dos clientes. A agenda é uma recriação com dados de exemplo.
+          Projetos reais. A agenda é uma recriação com dados de exemplo.
         </p>
       </section>
       <section id="sobre" class="chapter" aria-labelledby="about">
@@ -341,7 +341,7 @@
           </div>
           <ul>
             <li>
-              <span>Desenvolvimento web</span><a href="#lancamento">Página de lançamento <svg class="up"><use href="#arrow" /></svg></a>
+              <span>Desenvolvimento web</span><a href="#crava">Crava <svg class="up"><use href="#arrow" /></svg></a>
             </li>
             <li>
               <span>Bancos de dados e SQL</span><a href="#agenda">Agenda comercial <svg class="up"><use href="#arrow" /></svg></a>
@@ -402,22 +402,6 @@
         </div>
       </footer>
     </main>
-    <dialog aria-labelledby="title">
-      <div class="lightbox">
-        <button type="button" autofocus aria-label="Fechar imagem">
-          <svg><use href="#cross" /></svg></button
-        ><img alt="" />
-        <div>
-          <button id="prev" aria-label="Imagem anterior">
-            <svg class="back"><use href="#arrow" /></svg>
-          </button>
-          <h3 id="title"></h3>
-          <button id="next" aria-label="Próxima imagem">
-            <svg><use href="#arrow" /></svg>
-          </button>
-        </div>
-      </div>
-    </dialog>
     <dialog class="demo" aria-label="Projeto interativo">
       <button type="button" aria-label="Fechar projeto">
         <svg><use href="#cross" /></svg>

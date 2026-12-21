@@ -22,46 +22,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Screens of the launch page, shown in the lightbox.
-const shots = [
-  [new URL("./images/launch-1.webp", import.meta.url).href, "Abertura"],
-  [new URL("./images/launch-2.webp", import.meta.url).href, "O problema"],
-  [new URL("./images/launch-3.webp", import.meta.url).href, "A solução"],
-];
-const dialog = $("dialog");
-let index = 0;
-function view(i) {
-  index = (i + shots.length) % shots.length;
-  const [src, title] = shots[index];
-  $("dialog img").src = src;
-  $("dialog img").alt = "Página de lançamento: " + title;
-  $("#title").textContent = `${title} · ${index + 1}/${shots.length}`;
-}
-document.querySelectorAll(".zoom").forEach((button) => {
-  button.onclick = () => {
-    view(0);
-    dialog.showModal();
-  };
-});
-$("#prev").onclick = () => view(index - 1);
-$("#next").onclick = () => view(index + 1);
-$("dialog button").onclick = () => dialog.close();
-dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
-};
-dialog.onkeydown = (e) => {
-  if (e.key === "ArrowLeft") view(index - 1);
-  if (e.key === "ArrowRight") view(index + 1);
-};
-let start;
-dialog.ontouchstart = (e) => {
-  start = e.touches[0].clientX;
-};
-dialog.ontouchend = (e) => {
-  const dx = e.changedTouches[0].clientX - start;
-  if (Math.abs(dx) > 60) view(index - Math.sign(dx));
-};
-
 const share = $("#share");
 share.onclick = async () => {
   const url = $("link[rel=canonical]").href;

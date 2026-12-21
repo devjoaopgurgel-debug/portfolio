@@ -65,8 +65,7 @@ button,
 nav,
 header,
 .heading,
-.end,
-.lightbox > div {
+.end {
   display: flex;
   align-items: center;
 }
@@ -350,7 +349,7 @@ article button {
   position: relative;
   width: 100%;
   overflow: hidden;
-  cursor: zoom-in;
+  cursor: pointer;
   border-radius: 6px;
 }
 article img {
@@ -442,33 +441,6 @@ dialog {
 dialog::backdrop {
   background: #000e;
   backdrop-filter: blur(10px);
-}
-.lightbox {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: min(88vw, 98dvh, 1150px);
-}
-.lightbox img {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: contain;
-}
-.lightbox button {
-  width: 42px;
-  height: 42px;
-  justify-content: center;
-  flex: none;
-}
-.lightbox > button {
-  align-self: flex-end;
-}
-.lightbox > div {
-  justify-content: space-between;
-}
-.lightbox h3 {
-  font-size: clamp(17px, 1.6vw, 25px);
-  text-align: center;
 }
 @media (max-width: 1020px) {
   .wrap {
