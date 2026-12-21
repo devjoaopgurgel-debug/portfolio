@@ -1,3 +1,4 @@
+import './experience.js'
 import './scene.js'
 import './content.js'
 
@@ -20,50 +21,6 @@ document.addEventListener('keydown', (e) => {
 })
 document.addEventListener('focusin', (e) => {
   if (!e.target.closest('header')) setMenu(false)
-})
-
-// Ambient sound is synthesized locally and only starts after a gesture.
-let audio,
-  volume,
-  enabled = false,
-  timeout
-const sound = $('#sound')
-function startAudio() {
-  audio = new AudioContext()
-  volume = audio.createGain()
-  volume.gain.value = 0
-  volume.connect(audio.destination)
-  ;[110, 164.81, 220, 277.18, 329.63, 440.5].forEach((hz, i) => {
-    const tone = audio.createOscillator(),
-      lfo = audio.createOscillator()
-    const pad = audio.createGain(),
-      swell = audio.createGain()
-    tone.frequency.value = hz
-    lfo.frequency.value = 0.04 + i * 0.013
-    pad.gain.value = 0.09 / (i + 1)
-    swell.gain.value = pad.gain.value * 0.87
-    lfo.connect(swell).connect(pad.gain)
-    tone.connect(pad).connect(volume)
-    lfo.start()
-    tone.start()
-  })
-}
-async function updateAudio() {
-  clearTimeout(timeout)
-  const play = enabled && !document.hidden
-  if (play) await audio.resume()
-  volume.gain.setTargetAtTime(play ? 0.66 : 0, audio.currentTime, play ? 0.45 : 0.09)
-  if (!play) timeout = setTimeout(() => audio.suspend(), 550)
-}
-sound.onclick = () => {
-  if (!audio) startAudio()
-  enabled = !enabled
-  $('#status').textContent = enabled ? 'on' : 'off'
-  sound.setAttribute('aria-pressed', String(enabled))
-  updateAudio()
-}
-document.addEventListener('visibilitychange', () => {
-  if (audio) updateAudio()
 })
 
 // Scroll drives the globe rotation and the active chapter.

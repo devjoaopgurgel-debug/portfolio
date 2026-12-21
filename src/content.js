@@ -44,7 +44,7 @@ const tech = [
   ['APIs REST', api, 'Conectar sistemas pela web.'],
   ['Inteligência artificial generativa', ai, 'Gerar e revisar conteúdo com modelos de IA.'],
 ]
-const knowledge = new Set(['Python'])
+const knowledge = new Set(['Python', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'SQL', 'JSON', 'Git'])
 const options = document.querySelector('#tech-options')
 const display = document.querySelector('.display')
 function selectTech(button) {
@@ -71,3 +71,41 @@ for (const [group, name] of ['Conhecimentos', 'Em estudo'].entries()) {
   })
 }
 selectTech(options.querySelector('button'))
+
+const reading = [
+  ['Lógica de Programação', 'CS50x · Introduction to Computer Science', 'https://cs50.harvard.edu/x/'],
+  [
+    'Fundamentos de Desenvolvimento Web',
+    'Aprendendo desenvolvimento web · MDN',
+    'https://developer.mozilla.org/pt-BR/docs/Learn_web_development',
+  ],
+  [
+    'Bancos de Dados e SQL',
+    'CS50 · Introduction to Databases with SQL',
+    'https://cs50.harvard.edu/sql/',
+  ],
+  [
+    'Integração de Sistemas e APIs',
+    'FastAPI · Tutorial e guia de usuário',
+    'https://fastapi.tiangolo.com/pt/tutorial/',
+  ],
+  [
+    'Automação de Processos Empresariais',
+    'Automate the Boring Stuff with Python',
+    'https://automatetheboringstuff.com/',
+  ],
+  [
+    'Inteligência Artificial Generativa',
+    'LLM Course · Introdução',
+    'https://huggingface.co/learn/llm-course/pt/chapter1/1',
+  ],
+  ['Engenharia de Prompts', 'Prompt Engineering Guide', 'https://www.promptingguide.ai/pt'],
+]
+document.querySelector('#reading').innerHTML = reading
+  .map(
+    ([topic, title, href]) => `
+  <li><a href="${href}" target="_blank" rel="noopener noreferrer">
+  <span>${topic}<small>${title}</small></span>
+  <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>`,
+  )
+  .join('')

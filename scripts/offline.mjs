@@ -2,7 +2,7 @@ import { build } from 'vite'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 
 const uri = (path, type) => 'data:' + type + ';base64,' + readFileSync(path).toString('base64')
-const images = [0, 1, 2].map((i) => uri('public/art/' + i + '.webp', 'image/webp'))
+const images = [0, 1, 2, 3].map((i) => uri('public/art/' + i + '.webp', 'image/webp'))
 const { output } = await build({
   plugins: [
     {

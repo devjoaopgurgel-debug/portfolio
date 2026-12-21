@@ -12,6 +12,8 @@ let renderer,
   visible = 0,
   startChange = -Infinity,
   direction = 1
+let velocityX = 0,
+  velocityY = 0
 let drag,
   tx = 0,
   ty = 0,
@@ -76,12 +78,12 @@ function requestDraw() {
   }
 }
 function reset() {
-  tx = ty = mx = my = 0
+  velocityX = velocityY = tx = ty = mx = my = 0
   if (reduced.matches) x = y = 0
   requestDraw()
 }
 function select(by) {
-  index = (index + by + 3) % 3
+  index = (index + by + 4) % 4
   direction = by
   startChange = performance.now()
   $('#number').textContent = '0' + (index + 1)
@@ -93,8 +95,14 @@ $('.prev').onclick = () => select(-1)
 hero.addEventListener('pointermove', (e) => {
   if (drag) {
     activate3D()
-    ty = drag.y + (e.clientX - drag.px) * 0.009
-    tx = drag.x + (e.clientY - drag.py) * 0.009
+    const dx = (e.clientX - drag.px) * 0.009,
+      dy = (e.clientY - drag.py) * 0.009
+    const dt = Math.max(8, e.timeStamp - drag.time)
+    ty += dx
+    tx += dy
+    velocityY = Math.max(-0.006, Math.min(0.006, dx / dt))
+    velocityX = Math.max(-0.006, Math.min(0.006, dy / dt))
+    drag = { px: e.clientX, py: e.clientY, time: e.timeStamp }
   } else if (!reduced.matches && e.pointerType === 'mouse') {
     my = (e.clientX / innerWidth - 0.5) * 0.32
     mx = (e.clientY / innerHeight - 0.5) * 0.32
@@ -104,10 +112,13 @@ hero.addEventListener('pointermove', (e) => {
 art.onpointerdown = (e) => {
   if (e.button !== 0) return
   art.setPointerCapture(e.pointerId)
-  drag = { x: tx, y: ty, px: e.clientX, py: e.clientY }
+  velocityX = velocityY = 0
+  drag = { time: e.timeStamp, px: e.clientX, py: e.clientY }
 }
-art.onlostpointercapture = () => {
+art.onlostpointercapture = (e) => {
+  if (!drag || e.timeStamp - drag.time > 70 || reduced.matches || slowGraphics) velocityX = velocityY = 0
   drag = null
+  requestDraw()
 }
 art.ondblclick = reset
 art.onkeydown = (e) => {
@@ -134,7 +145,7 @@ for (let j = 0; j < 46; j += 1.12)
   }
 function drawIntro(t) {
   const { width: w, height: h } = ctx.canvas
-  const size = Math.min(w * 0.55, h * 0.39)
+  const size = Math.min(w * 0.54, h * 0.33)
   const out = ease(clamp((t - 1.68) / 0.58))
   const focus = ease(clamp((t - 0.2) / 1.1))
   ctx.clearRect(0, 0, w, h)
@@ -210,12 +221,21 @@ function animate(now) {
   lastFrame = now
   if (time !== null) drawIntro(time)
   tick += reduced.matches ? 0 : Math.min(delta, 50) / 1000
+  if (!drag && !reduced.matches) {
+    const elapsed = Math.min(delta, 48)
+    const decay = Math.exp(-elapsed / 180)
+    tx += velocityX * elapsed
+    ty += velocityY * elapsed
+    velocityX *= decay
+    velocityY *= decay
+  }
   const lag = reduced.matches || slowGraphics ? 1 : 1 - Math.exp(-delta * 0.009)
   x += (tx + mx - x) * lag
   y += (ty + my - y) * lag
   const change = reduced.matches ? 1 : clamp((now - startChange) / 710)
   if (change >= 0.5 && visible !== index) {
     visible = index
+    stage.classList.toggle('signature', visible === 0)
     if (!renderer) fallback()
   }
   const swap = Math.sin(Math.PI * change) ** 4
@@ -224,7 +244,7 @@ function animate(now) {
   const rx = x + 0.105 * Math.sin(tick * 0.46) + spin * 0.8 + tScroll * 0.57
   const ry = y + 0.15 * Math.sin(tick * 0.32) - spin * 1.9 + direction * swap * (change >= 0.5 ? -1 : 1)
   const rz = 0.075 * Math.sin(tick * 0.49) + tScroll * 0.9
-  if (renderer) renderer.render(visible, rx, ry, rz, 1 - swap * 0.28, spin)
+  if (renderer) renderer.render(visible, rx, ry, rz, 1 - swap * 0.28, spin, tick)
   else
     canvas.style.transform =
       'rotate(' + (rz + ry * 0.55 + rx * 0.55 + spin * 0.43) + 'rad) scale(' + (1 - swap * 0.28) + ')'
@@ -240,6 +260,7 @@ reduced.addEventListener('change', () => {
   requestDraw()
 })
 resize()
+stage.classList.add('signature')
 fallback()
 if (root.classList.contains('intro')) begin()
 canvas.addEventListener('webglcontextlost', fallback)
@@ -266,7 +287,8 @@ try {
   slowGraphics =
     !!ext &&
     /swiftshader|llvmpipe|software rasterizer/i.test(context.getParameter(ext.UNMASKED_RENDERER_WEBGL))
-  if (!slowGraphics) activate3D()
+  if (!slowGraphics && context) activate3D()
+  else stage.classList.add('lightweight')
 } catch {
   fallback()
 }

@@ -158,58 +158,11 @@ nav a:after {
 nav a[aria-current]:after {
   width: 21px;
 }
-#sound,
 .circle,
 #skip {
   border: 1px solid #ffffff38;
   border-radius: 40px;
   background: #0c111931;
-}
-#sound {
-  height: 42px;
-  min-width: 112px;
-  gap: 11px;
-  font-size: 14px;
-  letter-spacing: -0.02em;
-}
-.waves {
-  display: flex;
-  gap: 2px;
-  align-items: center;
-  height: 18px;
-}
-.waves i {
-  height: 6px;
-  width: 2px;
-  background: #528dff;
-  border-radius: 2px;
-}
-.waves i:nth-child(2) {
-  height: 13px;
-  animation-delay: -1.1s;
-}
-.waves i:nth-child(3) {
-  height: 18px;
-  animation-delay: -0.6s;
-}
-.waves i:nth-child(4) {
-  height: 10px;
-  animation-delay: -1.6s;
-}
-.waves i:nth-child(5) {
-  height: 5px;
-  animation-delay: -0.9s;
-}
-[aria-pressed='true'] .waves i {
-  animation-name: pulse;
-  animation-duration: 0.58s;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-@keyframes pulse {
-  to {
-    height: 3px;
-  }
 }
 #menu {
   display: none;
@@ -264,7 +217,7 @@ nav a[aria-current]:after {
   cursor: grab;
   touch-action: pan-y;
   outline-offset: -30px;
-  clip-path: circle(49%);
+  clip-path: circle(50%);
 }
 .art:active {
   cursor: grabbing;
@@ -478,7 +431,7 @@ h2 span {
 }
 .counter i {
   display: block;
-  width: 33.333%;
+  width: 25%;
   height: 100%;
   background: var(--blue);
   transition: transform 0.5s;
@@ -491,7 +444,6 @@ h2 span {
   transform: rotate(180deg);
 }
 .circle:hover,
-#sound:hover,
 #skip:hover {
   border-color: #92bbff99;
   background: #448bff15;
@@ -718,9 +670,12 @@ details > div > span:before {
   stroke: none;
 }
 .actions .github {
-  margin-right: 16px;
-  width: 40px;
-  height: 44px;
+  font-size: 14px;
+  gap: 9px;
+  padding: 0 16px;
+  height: 42px;
+  border: 1px solid #ffffff38;
+  border-radius: 26px;
 }
 .bio .github {
   margin-top: 28px;
@@ -832,21 +787,137 @@ details > div > span:before {
   max-width: 43ch;
   min-height: 3.4em;
 }
+.work {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+#atuacao {
+  background: radial-gradient(ellipse at 76% 51%, #0b1d40, transparent 43%);
+}
+#history article {
+  border-top: 1px solid var(--line);
+}
+#history button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 24px 0;
+  font:
+    500 clamp(22px, 2.08vw, 40px)/1.23 Manrope,
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: #afb8ca;
+}
+#history button[aria-expanded='true'],
+#history button:hover {
+  color: #fff;
+}
+#history small {
+  display: block;
+  font:
+    400 clamp(11px, 0.9vw, 16px)/1.5 Plex,
+    monospace;
+  letter-spacing: 0.06em;
+}
+#history button small {
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: #8f9aad;
+}
+#history button[aria-expanded='true'] small {
+  color: #72a8ff;
+}
+#history button svg {
+  flex: none;
+  transform: rotate(-45deg);
+  transition:
+    transform 0.3s,
+    color 0.3s;
+}
+#history button[aria-expanded='true'] svg {
+  color: #76adff;
+  transform: rotate(90deg);
+}
+#history article > div {
+  padding-bottom: 24px;
+  animation: reveal 0.35s both;
+}
+#history article > div small {
+  color: #b2cdff;
+  margin-top: 14px;
+  letter-spacing: 0.01em;
+}
+.drawing {
+  position: relative;
+  isolation: isolate;
+  pointer-events: none;
+}
+.drawing svg {
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(ellipse, #000 54%, transparent 76%);
+  animation: reveal 0.65s both;
+}
+.drawing:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 62%, #125be344, transparent 60%);
+}
+.work-refs {
+  border-top: 1px solid var(--line);
+  margin-top: 30px;
+  padding-top: 25px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  color: var(--silver);
+  letter-spacing: -0.02em;
+}
+.work-refs span + span {
+  color: #93bbff;
+  display: inline-flex;
+  gap: 15px;
+  align-items: center;
+}
+.work-refs span + span:before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.interests {
+  margin-top: 68px;
+  margin-bottom: 32px;
+  font-size: clamp(26px, 2.35vw, 45px);
+}
+#areas summary {
+  font-size: clamp(20px, 1.8vw, 31px);
+  padding-block: 1.6vw;
+}
+#areas details > div {
+  padding-bottom: 2vw;
+}
 .learning h3 {
-  margin-bottom: 30px;
+  margin-bottom: 26px;
   color: #b1cfff;
 }
-.learning li,
-.course {
-  display: flex;
-  align-items: center;
+.course,
+.learning li {
   border-top: 1px solid var(--line);
   font-size: clamp(17px, 1.28vw, 25px);
-  line-height: 1.5;
+  line-height: 1.45;
   letter-spacing: -0.02em;
 }
 .course {
-  padding: 30px 0;
+  display: flex;
+  align-items: center;
+  padding: 28px 0;
   gap: 20px;
 }
 .course svg {
@@ -857,19 +928,96 @@ details > div > span:before {
 }
 .learning ul {
   padding: 0;
+  list-style: none;
 }
-.learning li {
-  padding: 16px 0;
-  color: #c5cbd6;
-  gap: 15px;
+.learning .study-description {
+  margin: -14px 0 20px;
+  font-size: clamp(14px, 1.05vw, 20px);
 }
-.learning li:before {
-  content: '';
-  width: 5px;
-  height: 5px;
+.course-links {
+  margin-top: 54px;
+}
+.course-links a {
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+  font-size: clamp(16px, 1.24vw, 24px);
+}
+.course-links a,
+.learning li a {
+  padding: 18px 0;
+  justify-content: space-between;
+  gap: 14px;
+}
+.course-links svg,
+.learning li svg {
+  transform: rotate(-45deg);
+  color: #79aaff;
   flex: none;
-  border-radius: 50%;
-  background: var(--blue);
+  width: 19px;
+  transition: translate 0.2s;
+}
+.learning li a:hover svg {
+  translate: 3px -3px;
+}
+.course-links a:hover,
+.learning li a:hover {
+  color: #9bc3ff;
+}
+.learning li small {
+  display: block;
+  color: #959ead;
+  font-size: 0.84em;
+  margin-top: 4px;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 760px) {
+  .work {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  #atuacao {
+    background: radial-gradient(ellipse at 48% 25%, #0e2045, transparent 35%);
+  }
+  .drawing {
+    width: min(62vw, 260px);
+    margin: -26px auto 10px;
+  }
+  #history {
+    width: 100%;
+  }
+  #history button {
+    padding-block: 17px;
+  }
+  .work-refs {
+    font-size: 13px;
+    gap: 10px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .work-refs span + span {
+    gap: 10px;
+  }
+  #areas summary {
+    padding-block: 16px;
+  }
+  #areas details > div {
+    padding-bottom: 22px;
+  }
+  .learning .study-description {
+    margin-top: -10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lightweight .art {
+    animation: drift 8s ease-in-out infinite;
+  }
+  @keyframes drift {
+    50% {
+      top: -2%;
+      bottom: 2%;
+    }
+  }
 }
 footer {
   border-top: 1px solid var(--line);
@@ -892,13 +1040,10 @@ footer svg {
     --inset: 6vw;
   }
   nav {
-    gap: 2.6vw;
+    left: 45%;
+    gap: 2.35vw;
   }
   nav a {
-    font-size: 13px;
-  }
-  #sound {
-    min-width: 94px;
     font-size: 13px;
   }
   .stage {
@@ -937,15 +1082,6 @@ footer svg {
   }
   .brand img {
     width: 44px;
-  }
-  #sound {
-    min-width: 93px;
-    height: 36px;
-    font-size: 12px;
-    gap: 8px;
-  }
-  .waves {
-    scale: 0.84;
   }
   #menu {
     display: flex;
@@ -1130,7 +1266,16 @@ footer svg {
     padding: 7px 0 35px;
   }
   .actions .github {
-    margin-right: 7px;
+    font-size: 13px;
+    gap: 7px;
+    height: 36px;
+    padding: 0 13px;
+  }
+  .actions .github svg:first-child {
+    width: 18px;
+  }
+  .actions .external {
+    display: none;
   }
   details > div {
     gap: 14px;
@@ -1205,6 +1350,10 @@ footer svg {
     padding-inline: 11px;
     font-size: 13px;
   }
+}
+.signature #metal {
+  scale: 0.92;
+  translate: 2% 2%;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

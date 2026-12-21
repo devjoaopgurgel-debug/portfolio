@@ -42,7 +42,7 @@
       <nav id="nav" aria-label="Navegação principal">
         <a href="#inicio" aria-current="location">Início</a>
         <a href="#sobre">Sobre</a>
-        <a href="#atuacao">Atuação</a>
+        <a href="#atuacao">Experiências</a>
         <a href="#tecnologias">Tecnologias</a>
         <a href="#formacao">Formação</a>
       </nav>
@@ -53,12 +53,12 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub de João Pedro Gurgel (nova aba)"
-          ><svg aria-hidden="true"><use href="#github-mark" /></svg
+          ><svg aria-hidden="true"><use href="#github-mark" /></svg>GitHub<svg
+            class="external"
+            aria-hidden="true"
+          >
+            <use href="#arrow" /></svg
         ></a>
-        <button id="sound" aria-label="Som ambiente" aria-pressed="false">
-          <span class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span>Som <span id="status">off</span></span>
-        </button>
         <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
           <i></i><i></i>
         </button>
@@ -103,7 +103,7 @@
             <div class="counter">
               <span id="number" aria-live="polite" aria-atomic="true">01</span>
               <div><i></i></div>
-              03
+              04
             </div>
             <button class="circle prev" aria-label="Escultura anterior">
               <svg><use href="#arrow" /></svg>
@@ -122,10 +122,10 @@
         <div class="bio">
           <div class="label">01 &nbsp; / &nbsp; Sobre mim</div>
           <h2>Minha história<span>.</span></h2>
-          <p>Com Python, comecei a transformar pequenas ideias em código.</p>
+          <p>Comecei com Python e levei o que aprendi para a web.</p>
           <p>
-            Hoje, estudo inteligência artificial e automação para simplificar tarefas que se repetem no
-            dia a dia.
+            Já trabalhei em sistemas de gestão, interfaces interativas e uma simulação em 3D. Hoje,
+            estudo como a inteligência artificial pode simplificar tarefas do dia a dia.
           </p>
           <a
             class="github"
@@ -140,9 +140,13 @@
       </section>
 
       <section id="atuacao" class="chapter">
-        <div class="label">02 &nbsp; / &nbsp; Atuação</div>
-        <h2>Áreas de interesse<span>.</span></h2>
-        <div id="areas"></div>
+        <div class="label">02 &nbsp; / &nbsp; Projetos</div>
+        <h2>Experiências<span>.</span></h2>
+        <div class="work">
+          <div id="history"></div>
+          <div class="drawing" aria-hidden="true"></div>
+        </div>
+        <div class="work-refs"><span>Referências profissionais</span><span>Sob consulta</span></div>
       </section>
 
       <section id="tecnologias" class="chapter">
@@ -156,6 +160,8 @@
             <p></p>
           </div>
         </div>
+        <h3 class="interests">Áreas de interesse</h3>
+        <div id="areas"></div>
       </section>
 
       <section id="formacao" class="chapter">
@@ -175,18 +181,21 @@
                 <path d="M12 2v4m8-4v4m-8 20v4m8-4v4M2 12h4m-4 8h4m20-8h4m-4 8h4" /></svg
               >Inteligência Artificial nas Empresas
             </div>
+            <div class="course-links">
+              <h3>Cursos de referência</h3>
+              <a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener noreferrer"
+                >CS50’s Introduction to Programming with Python<svg aria-hidden="true">
+                  <use href="#arrow" /></svg
+              ></a>
+              <a href="https://www.elementsofai.com/" target="_blank" rel="noopener noreferrer"
+                >Elements of AI<svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+            </div>
           </div>
           <div>
             <h3>Trilhas sugeridas</h3>
-            <ul>
-              <li>Automação de Processos Empresariais</li>
-              <li>Fundamentos de Desenvolvimento Web</li>
-              <li>Engenharia de Prompts</li>
-              <li>Bancos de Dados e SQL</li>
-              <li>Integração de Sistemas e APIs</li>
-              <li>Lógica de Programação</li>
-              <li>Inteligência Artificial Generativa</li>
-            </ul>
+            <p class="study-description">Referências de estudo por tema</p>
+            <ul id="reading"></ul>
           </div>
         </div>
       </section>

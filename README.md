@@ -1,6 +1,6 @@
 # João Pedro Gurgel
 
-Portfólio em português feito com JavaScript, Three.js, Canvas 2D e Web Audio. A página usa recursos locais. Não precisa de chaves de API, banco de dados ou serviços de terceiros.
+Portfólio em português feito com JavaScript, Three.js e Canvas 2D. A página usa recursos locais. Não precisa de chaves de API, banco de dados ou serviços de terceiros.
 
 ## Executar
 
@@ -16,15 +16,15 @@ Use `npm run offline` para criar `Joao-Pedro-Gurgel.html`. Abra o arquivo direto
 
 ## Conteúdo
 
-- A apresentação e as listas de cursos e trilhas estão em `index.html`.
-- As áreas e tecnologias ficam em `src/content.js`. O conjunto `knowledge` identifica os itens em Conhecimentos. A classificação inicial usa Python com base no curso informado. Os demais itens estão no grupo Em estudo. Para mudar um item de grupo, inclua ou remova o nome exato nesse conjunto.
+- A apresentação e os cursos estão em `index.html`. As experiências anonimizadas e as ilustrações ficam em `src/experience.js`. As datas indicam meses de atividade nos projetos.
+- As áreas, trilhas de referência e tecnologias ficam em `src/content.js`. O conjunto `knowledge` identifica os itens em Conhecimentos. Os demais itens estão no grupo Em estudo. Para mudar um item de grupo, inclua ou remova o nome exato nesse conjunto.
 - Os estilos e os pontos de ajuste para telas menores estão em `src/style.css`.
 - O arquivo `src/main.js` controla a navegação, o áudio e o globo de partículas. A abertura e a interação com as esculturas ficam em `src/scene.js`, e a geometria e os reflexos estão em `src/sculpture.js`.
 
 ## Interação
 
-A abertura é exibida uma vez por sessão da aba. O botão Pular intro e a tecla Esc encerram a abertura. A opção Rever intro permite reproduzi-la de novo. O site respeita a preferência de movimento reduzido e só reproduz som se o visitante ativá-lo.
+A abertura é exibida uma vez por sessão da aba. O botão Pular intro e a tecla Esc encerram a abertura. A opção Rever intro permite reproduzi-la de novo. O site respeita a preferência de movimento reduzido e funciona sem áudio.
 
-Arraste a escultura ou use as setas do teclado com a escultura em foco. Um clique duplo ou Enter restaura a posição. Em dispositivos com renderização por software, o modelo 3D é ativado sob demanda. Sem WebGL 2, a página utiliza as imagens das três esculturas de `public/art`.
+Arraste a escultura ou use as setas do teclado com a escultura em foco. Um clique duplo ou Enter restaura a posição. Em dispositivos com renderização por software, o modelo 3D é ativado sob demanda. Sem WebGL 2, a página utiliza as imagens das quatro esculturas de `public/art`.
 
 As licenças das bibliotecas visuais e fontes distribuídas acompanham o projeto em `public/licenses`.
