@@ -1,108 +1,82 @@
-import './portraits.js'
 import './ambience.js'
-import './experience.js'
 import './scene.js'
-import './content.js'
-
 const $ = (s) => document.querySelector(s)
 const menu = $('#menu'),
-  nav = $('nav')
-function setMenu(open) {
-  menu.setAttribute('aria-expanded', String(open))
+  nav = $('#links')
+function toggle(open) {
+  menu.setAttribute('aria-expanded', open)
   nav.classList.toggle('open', open)
 }
-menu.onclick = () => setMenu(!nav.classList.contains('open'))
+menu.onclick = () => toggle(!nav.classList.contains('open'))
 document.addEventListener('click', (e) => {
-  if (!menu.contains(e.target)) setMenu(false)
+  if (!menu.contains(e.target)) toggle(false)
+})
+document.addEventListener('focusin', (e) => {
+  if (!menu.contains(e.target) && !nav.contains(e.target)) toggle(false)
 })
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false)
+    toggle(false)
     menu.focus()
   }
 })
-document.addEventListener('focusin', (e) => {
-  if (!e.target.closest('header')) setMenu(false)
+
+const photos = import.meta.glob('./portraits/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
+for (const [name, src] of Object.entries(photos).sort().slice(0, 2)) {
+  const img = new Image()
+  img.src = src
+  img.alt = name.includes('branca')
+    ? 'João Pedro de óculos e camiseta branca'
+    : 'João Pedro de camisa preta'
+  img.loading = 'lazy'
+  $('.portraits').append(img)
+}
+
+const cards = [...document.querySelectorAll('.gallery article')]
+const dialog = $('dialog')
+let index = 0
+function view(i) {
+  index = (i + cards.length) % cards.length
+  const item = cards[index],
+    image = item.querySelector('img')
+  $('dialog img').src = image.src
+  $('dialog img').alt = image.alt
+  $('#title').textContent = item.querySelector('h3').textContent
+}
+cards.forEach((card, i) => {
+  card.querySelector('button').onclick = () => {
+    view(i)
+    dialog.showModal()
+  }
 })
+$('#prev').onclick = () => view(index - 1)
+$('#next').onclick = () => view(index + 1)
+$('dialog button').onclick = () => dialog.close()
+dialog.onclick = (e) => {
+  if (e.target === dialog) dialog.close()
+}
+dialog.onkeydown = (e) => {
+  if (e.key === 'ArrowLeft') view(index - 1)
+  if (e.key === 'ArrowRight') view(index + 1)
+}
+let start
+dialog.ontouchstart = (e) => {
+  start = e.touches[0].clientX
+}
+dialog.ontouchend = (e) => {
+  const dx = e.changedTouches[0].clientX - start
+  if (Math.abs(dx) > 60) view(index - Math.sign(dx))
+}
 
-// Scroll drives the globe rotation and the active chapter.
-const globe = $('#globe'),
-  ctx = globe.getContext('2d')
-const motion = matchMedia('(prefers-reduced-motion: reduce)')
-function drawGlobe(angle) {
-  const size = Math.round(globe.clientWidth * Math.min(2, devicePixelRatio))
-  if (size !== globe.width) globe.width = globe.height = size
-  ctx.setTransform(size / 500, 0, 0, size / 500, size / 2, size / 2)
-  ctx.clearRect(-250, -250, 500, 500)
-  ctx.rotate(-0.4)
-  for (let i = 1; i < 64; i++) {
-    const lat = (Math.PI * i) / 64,
-      r = 207 * Math.sin(lat)
-    const steps = Math.round(r * 0.72)
-    for (let j = 0; j < steps; j++) {
-      const lon = angle + (j / steps) * Math.PI * 2
-      const z = Math.cos(lon)
-      if (z < 0) continue
-      const y = 207 * Math.cos(lat) + 13 * Math.sin(lon * 4 + lat * 6) * Math.sin(lat)
-      const x = r * Math.sin(lon)
-      ctx.globalAlpha = 0.22 + 0.7 * Math.min(1, (x * x + y * y) / 39000)
-      ctx.fillStyle = Math.sin(3 * lon + lat * 9) > 0.4 ? '#acc7ff' : '#2f7bff'
-      ctx.beginPath()
-      ctx.arc(x, y, 1.1 + z * 0.7, 0, Math.PI * 2)
-      ctx.fill()
-    }
-  }
-}
-const sections = [...document.querySelectorAll('main section')]
-const links = [...nav.children]
-let active = -1,
-  pending = false
-function onScroll() {
-  pending = false
-  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
-  const index = bottom
-    ? sections.length - 1
-    : sections.findLastIndex((el) => el.getBoundingClientRect().top <= innerHeight * 0.36)
-  if (index !== active && index !== -1) {
-    links[active]?.removeAttribute('aria-current')
-    links[index].setAttribute('aria-current', 'location')
-    active = index
-  }
-  $('header').classList.toggle('stuck', scrollY > 60)
-  const pos = globe.getBoundingClientRect()
-  if (
-    globe.width !== Math.round(globe.clientWidth * Math.min(2, devicePixelRatio)) ||
-    (pos.top <= innerHeight && pos.bottom >= 0)
-  )
-    drawGlobe(motion.matches ? 0 : (pos.top / innerHeight) * 2)
-}
-function schedule() {
-  if (!pending) requestAnimationFrame(onScroll)
-  pending = true
-}
-addEventListener('scroll', schedule, { passive: true })
-addEventListener('resize', schedule)
-onScroll()
-
-const share = document.querySelector('#share')
-const link = document.querySelector('link[rel=canonical]').href
-let resetLabel
+const share = $('#share')
 share.onclick = async () => {
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'João Pedro Gurgel', url: link })
-      return
-    } catch (error) {
-      if (error.name === 'AbortError') return
-    }
-  }
+  const url = $('link[rel=canonical]').href
   try {
-    await navigator.clipboard.writeText(link)
-    clearTimeout(resetLabel)
-    const label = share.querySelector('span')
-    label.textContent = 'Link copiado'
-    resetLabel = setTimeout(() => (label.textContent = 'Compartilhar'), 2200)
-  } catch {
-    window.prompt('Copie o link do portfólio', link)
+    if (navigator.share) return await navigator.share({ title: document.title, url })
+    await navigator.clipboard.writeText(url)
+    share.textContent = 'Link copiado'
+    setTimeout(() => (share.textContent = 'Compartilhar'), 2300)
+  } catch (e) {
+    if (e.name !== 'AbortError') window.prompt('Copie o link do portfólio', url)
   }
 }

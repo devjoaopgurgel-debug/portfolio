@@ -1,274 +1,262 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#050609" />
+    <meta name="theme-color" content="#000000" />
+    <title>João Pedro Gurgel — Desenvolvimento de software</title>
     <meta
       name="description"
-      content="Conheça a trajetória de João Pedro Gurgel em tecnologia, inteligência artificial, desenvolvimento de sistemas e automação."
+      content="Portfólio de João Pedro Gurgel. Projetos de desenvolvimento web, sistemas de gestão e simulação 3D."
     />
-    <title>João Pedro Gurgel — Tecnologia, inteligência artificial e inovação</title>
     <link rel="canonical" href="https://joao-pedro-gurgel.vercel.app/" />
-    <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:url" content="https://joao-pedro-gurgel.vercel.app/" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="João Pedro Gurgel — Portfólio" />
-    <meta
-      property="og:description"
-      content="Projetos interativos, desenvolvimento web e inteligência artificial."
-    />
+    <meta property="og:description" content="Sistemas para a web, automação e experiências em 3D." />
+    <meta property="og:url" content="https://joao-pedro-gurgel.vercel.app/" />
     <meta property="og:image" content="https://joao-pedro-gurgel.vercel.app/capa.jpg" />
+    <meta property="og:image:alt" content="Portfólio de João Pedro Gurgel" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="João Pedro Gurgel e o monograma metálico JG com anéis azuis."
-    />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="./jg.svg" type="image/svg+xml" />
-    <link rel="preload" href="./art/0.webp" as="image" />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <link rel="stylesheet" href="./src/style.css" />
-    <script>
-      try {
-        if (
-          !location.hash &&
-          !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-          (!sessionStorage.getItem('jg-visit-v2') ||
-            new URLSearchParams(location.search).get('intro') === '1')
-        )
-          document.documentElement.classList.add('intro')
-      } catch {}
-    </script>
   </head>
-  <body>
-    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="github-mark" viewBox="0 0 24 24">
-        <path
-          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-        />
-      </symbol>
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7" /></symbol>
-      <symbol id="play" viewBox="0 0 24 24">
-        <path d="M7 4.8a.8.8 0 0 1 1.2-.7l12 7.2a.8.8 0 0 1 0 1.4l-12 7.2a.8.8 0 0 1-1.2-.7Z" />
-      </symbol>
+  <body id="inicio">
+    <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M12 4l8 8-8 8" /></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 14v6h6M14 4h6v6M4 20L20 4" /></symbol>
     </svg>
-    <header>
-      <a href="#inicio" class="brand" aria-label="João Pedro Gurgel — Início"
-        ><img src="./jg.svg" alt="JG" width="60" height="35"
+    <a class="skip" href="#atuacao">Pular para os projetos</a>
+    <header class="wrap">
+      <a class="brand" href="#inicio" aria-label="João Pedro Gurgel, início"
+        ><img src="./mark.svg" alt="" width="48" height="48"
       /></a>
-      <nav id="nav" aria-label="Navegação principal">
-        <a href="#inicio" aria-current="location">Início</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#atuacao">Experiências</a>
-        <a href="#tecnologias">Tecnologias</a>
-        <a href="#formacao">Formação</a>
+      <nav id="links" aria-label="Navegação">
+        <a href="#atuacao">Projetos</a><a href="#sobre">Sobre mim</a><a href="#formacao">Formação</a
+        ><a href="#contato">Contato</a>
       </nav>
-      <div class="actions">
-        <button class="audio-toggle" data-playing="false">
-          <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="audio-copy">Ativar som</span>
+      <div class="tools">
+        <button class="audio-toggle" type="button">
+          <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+          ><span class="audio-copy">Ativar som</span>
         </button>
         <a
           class="github"
           href="https://github.com/devjoaopgurgel-debug"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="GitHub de João Pedro Gurgel (nova aba)"
-          ><svg aria-hidden="true"><use href="#github-mark" /></svg><span>GitHub</span
-          ><svg class="external" aria-hidden="true">
-            <use href="#arrow" /></svg
+          >GitHub <svg class="up"><use href="#arrow" /></svg
         ></a>
-        <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <button type="button" id="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">
           <i></i><i></i>
         </button>
       </div>
     </header>
-    <main>
-      <section class="hero" id="inicio" aria-labelledby="name">
-        <div id="space" aria-hidden="true"></div>
-        <div class="stage">
-          <div class="orbits" aria-hidden="true">
-            <div class="orbit"><i></i><i></i></div>
-            <div class="orbit secondary"><i></i></div>
-          </div>
-          <div
-            class="art"
-            tabindex="0"
-            role="group"
-            aria-label="Escultura metálica 3D. Arraste ou use as setas para girar. Pressione Enter para restaurar a posição."
-          >
-            <canvas id="metal" aria-hidden="true"></canvas>
-          </div>
-        </div>
-        <div class="headline">
-          <div class="eyebrow"><span></span>Portfólio</div>
-          <h1 id="name">João Pedro<br />Gurgel<span class="period">.</span></h1>
-          <p>
-            Tecnologia, inteligência artificial<br class="wrap" />
-            e inovação.
-          </p>
-          <div class="buttons">
-            <a class="cta" href="#atuacao"
-              >Ver projetos<svg class="down"><use href="#arrow" /></svg
+    <main class="wrap">
+      <section class="hero" aria-labelledby="name">
+        <div class="opening">
+          <h1 id="name"><span>João Pedro</span> <em>Gurgel</em></h1>
+          <p>Desenvolvo sistemas para a web e estudo como usar IA para automatizar tarefas.</p>
+          <div class="links">
+            <a class="primary" href="#atuacao"
+              >Ver projetos <svg class="down"><use href="#arrow" /></svg
             ></a>
-            <button id="replay">
-              <svg><use href="#play" /></svg>Rever intro
-            </button>
+            <a
+              class="whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://wa.me/5585997174723"
+              >WhatsApp <svg class="up"><use href="#arrow" /></svg
+            ></a>
           </div>
         </div>
-        <div class="base">
-          <a class="scroll" href="#sobre"><span></span>Minha história</a>
-          <div class="drag-hint" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 3 9 6m3-3 3 3M12 21l3-3m-3 3-3-3M3 12l3-3m-3 3 3 3m15-3-3-3m3 3-3 3" />
-              <circle cx="12" cy="12" r="1.5" /></svg
-            >Arraste para girar
-          </div>
-          <div class="switcher" role="group" aria-label="Alterar escultura">
-            <div class="counter">
-              <span id="number" aria-live="polite" aria-atomic="true">01</span>
-              <div><i></i></div>
-              04
-            </div>
-            <button class="circle prev" aria-label="Escultura anterior">
-              <svg><use href="#arrow" /></svg>
-            </button>
-            <button class="circle next" aria-label="Próxima escultura">
-              <svg><use href="#arrow" /></svg>
-            </button>
-          </div>
-        </div>
+        <figure
+          class="art"
+          aria-label="Escultura interativa de lâminas de metal. Arraste para girar ou use as setas."
+          tabindex="0"
+        >
+          <img src="./src/images/silver.webp" alt="" width="1200" height="1200" fetchpriority="high" />
+          <canvas aria-hidden="true"></canvas>
+        </figure>
       </section>
-
-      <section id="sobre" class="chapter">
-        <div class="profile-graphic" aria-hidden="true">
-          <canvas id="globe"></canvas><img src="./jg.svg" alt="" />
-        </div>
-        <div class="bio">
-          <div class="label">01 &nbsp; / &nbsp; Sobre mim</div>
-          <h2>Minha história<span>.</span></h2>
-          <p>Comecei com Python e levei o que aprendi para a web.</p>
-          <p>
-            Já trabalhei em sistemas de gestão, interfaces interativas e uma simulação em 3D. Hoje,
-            estudo como a inteligência artificial pode simplificar tarefas do dia a dia.
-          </p>
-          <a
-            class="github"
-            href="https://github.com/devjoaopgurgel-debug"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub de João Pedro Gurgel (nova aba)"
-            ><svg aria-hidden="true"><use href="#github-mark" /></svg><span>@devjoaopgurgel-debug</span
-            ><svg class="external" aria-hidden="true"><use href="#arrow" /></svg
+      <section id="atuacao" class="chapter" aria-labelledby="projects">
+        <div class="heading">
+          <h2 id="projects">Projetos <em>selecionados</em></h2>
+          <a class="up-link" href="#inicio" aria-label="Voltar ao início"
+            ><svg class="top"><use href="#arrow" /></svg
           ></a>
         </div>
-      </section>
-
-      <section id="atuacao" class="chapter">
-        <div class="label">02 &nbsp; / &nbsp; Projetos</div>
-        <h2>Experiências<span>.</span></h2>
-        <div class="work">
-          <div id="history"></div>
-          <div class="drawing" aria-hidden="true"></div>
-        </div>
-        <div class="work-refs"><span>Referências profissionais</span><span>Sob consulta</span></div>
-      </section>
-
-      <section id="tecnologias" class="chapter">
-        <div class="label">03 &nbsp; / &nbsp; Conhecimentos</div>
-        <h2>Tecnologias<span>.</span></h2>
-        <div class="tech-grid">
-          <div id="tech-options" role="group" aria-label="Tecnologias"></div>
-          <div class="display" aria-live="polite">
-            <div class="symbol" aria-hidden="true"></div>
-            <h3></h3>
-            <p></p>
-          </div>
-        </div>
-        <h3 class="interests">Áreas de interesse</h3>
-        <div id="areas"></div>
-      </section>
-
-      <section id="formacao" class="chapter">
-        <div class="label">04 &nbsp; / &nbsp; Aprendizado</div>
-        <h2>Formação<span>.</span></h2>
-        <div class="learning">
-          <div>
-            <h3>Meus cursos</h3>
-            <div class="course" id="python">
-              <svg aria-hidden="true" viewBox="0 0 32 32">
-                <path d="m10 9-7 7 7 7m12-14 7 7-7 7M19 4l-6 24" />
-              </svg>
-              <h4>Python — Programação e fundamentos</h4>
-              <div class="course-info">
-                <p>Variáveis, decisões e funções.</p>
-                <a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener noreferrer">
-                  Referência · CS50 Python<svg aria-hidden="true"><use href="#arrow" /></svg>
-                </a>
-              </div>
-            </div>
-            <div class="course" id="ia">
-              <svg aria-hidden="true" viewBox="0 0 32 32">
-                <rect x="6" y="6" width="20" height="20" rx="4" />
-                <rect x="11" y="11" width="10" height="10" rx="1" />
-                <path d="M12 2v4m8-4v4m-8 20v4m8-4v4M2 12h4m-4 8h4m20-8h4m-4 8h4" />
-              </svg>
-              <h4>Inteligência Artificial nas Empresas</h4>
-              <div class="course-info">
-                <p>Aplicações de IA em processos e decisões.</p>
-                <a href="https://www.elementsofai.com/" target="_blank" rel="noopener noreferrer">
-                  Referência · Elements of AI<svg aria-hidden="true"><use href="#arrow" /></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div>
-            <h3>Agenda inteligente</h3>
-            <p class="study-description">Trilha sugerida · 7 desafios em 7 semanas</p>
-            <ul id="reading"></ul>
-            <button id="try-agenda" class="open-demo" type="button" aria-haspopup="dialog">
-              <svg aria-hidden="true"><use href="#play" /></svg>Experimentar a agenda comercial
+        <div class="gallery">
+          <article>
+            <button aria-haspopup="dialog" aria-label="Ampliar imagem da página de lançamento">
+              <img
+                src="./src/images/launch.webp"
+                alt="Desenho técnico de uma bancada sobre a fotografia de uma oficina"
+                width="1200"
+                height="900"
+              /><svg><use href="#expand" /></svg>
             </button>
+            <div>
+              <h3>Página de lançamento</h3>
+              <small>Set – Out 2026</small>
+            </div>
+            <p>
+              Criei uma página em que a rolagem revela mudanças nas medidas, no material e no preço de
+              uma bancada.
+            </p>
+            <span>TypeScript · GSAP · Tailwind CSS</span>
+          </article>
+          <article>
+            <button aria-haspopup="dialog" aria-label="Ampliar imagem do simulador">
+              <img
+                src="./src/images/machine.webp"
+                alt="Vista em três quartos da máquina de reciclagem em 3D"
+                width="1280"
+                height="960"
+              /><svg><use href="#expand" /></svg>
+            </button>
+            <div>
+              <h3>Simulador de reciclagem</h3>
+              <small>Nov 2026</small>
+            </div>
+            <p>
+              Integrei uma máquina 3D ao sistema de pontos de uma feira. Cada ciclo de reciclagem gera um
+              registro no extrato.
+            </p>
+            <span>React · Three.js · PostgreSQL</span>
+          </article>
+          <article>
+            <button aria-haspopup="dialog" aria-label="Ampliar imagem da agenda">
+              <img
+                src="./src/images/agenda.webp"
+                loading="lazy"
+                alt="Calendário semanal de visitas, reuniões e propostas com dados de exemplo"
+                width="1200"
+                height="900"
+              /><svg><use href="#expand" /></svg>
+            </button>
+            <div>
+              <h3>Agenda comercial</h3>
+              <small>Set – Nov 2026</small>
+            </div>
+            <p>
+              Reuni visitas e reuniões em um calendário com filtros, relatórios e atalhos para atualizar
+              compromissos.
+            </p>
+            <span>Next.js · TypeScript · PostgreSQL</span>
+          </article>
+          <article>
+            <button aria-haspopup="dialog" aria-label="Ampliar imagem do painel">
+              <img
+                src="./src/images/panel.webp"
+                loading="lazy"
+                alt="Visão geral de indicadores e evolução diária das vendas com dados de exemplo"
+                width="1200"
+                height="900"
+              /><svg><use href="#expand" /></svg>
+            </button>
+            <div>
+              <h3>Painel de gestão</h3>
+              <small>Set 2026</small>
+            </div>
+            <p>
+              Organizei o cadastro de unidades e os indicadores comerciais em um painel com permissões
+              por usuário.
+            </p>
+            <span>Next.js · TypeScript · PostgreSQL</span>
+          </article>
+        </div>
+        <p class="note">Imagens ilustrativas dos projetos, com dados de exemplo.</p>
+      </section>
+      <section id="sobre" class="chapter">
+        <div class="story">
+          <h2>Sobre <em>mim</em></h2>
+          <div class="bio">
+            <p>
+              Sou o João. Estou construindo minha carreira em tecnologia, entre o desenvolvimento web e a
+              inteligência artificial.
+            </p>
+            <p>
+              Nos meus projetos, tenho aprendido a olhar para o caminho que a pessoa percorre na tela. Na
+              agenda comercial, por exemplo, quis que a equipe pudesse reagendar uma visita sem perder de
+              vista os outros horários.
+            </p>
           </div>
         </div>
+        <div class="portraits"></div>
+        <div id="tecnologias">
+          <h3>Conhecimentos</h3>
+          <p>Python, JavaScript, TypeScript, HTML5, CSS3, SQL, JSON e Git.</p>
+          <h3>Em estudo</h3>
+          <p>APIs REST, inteligência artificial generativa e engenharia de prompts.</p>
+        </div>
       </section>
+      <section id="formacao" class="chapter">
+        <h2>Formação</h2>
+        <div class="education">
+          <div>
+            <h3>Python — Programação e fundamentos</h3>
+            <a href="https://www.ev.org.br/" target="_blank" rel="noopener noreferrer"
+              >Fundação Bradesco <svg class="up"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div>
+            <h3>Inteligência Artificial nas Empresas</h3>
+            <a href="https://www.ev.org.br/" target="_blank" rel="noopener noreferrer"
+              >Fundação Bradesco <svg class="up"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <details>
+          <summary>Trilhas de estudo sugeridas <span aria-hidden="true"></span></summary>
+          <ul>
+            <li>Lógica de programação</li>
+            <li>Fundamentos de desenvolvimento web</li>
+            <li>Bancos de dados e SQL</li>
+            <li>Integração de sistemas e APIs</li>
+            <li>Automação de processos empresariais</li>
+            <li>Inteligência artificial generativa</li>
+            <li>Engenharia de prompts</li>
+          </ul>
+        </details>
+      </section>
+      <footer class="chapter" id="contato">
+        <h2>Vamos <em>conversar?</em></h2>
+        <div class="links">
+          <a class="primary" href="https://wa.me/5585997174723" target="_blank" rel="noopener noreferrer"
+            >WhatsApp <svg class="up"><use href="#arrow" /></svg
+          ></a>
+          <a href="https://github.com/devjoaopgurgel-debug" target="_blank" rel="noopener noreferrer"
+            >GitHub <svg class="up"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="end">
+          <span>João Pedro Gurgel</span><button id="share">Compartilhar</button
+          ><a href="#inicio"
+            >Voltar ao início <svg class="top"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </footer>
     </main>
-    <dialog id="demo" aria-labelledby="demo-title">
-      <div class="demo-body">
-        <div class="demo-bar">
-          <span>Demonstração · Dados de exemplo</span>
-          <button type="button" class="circle" autofocus aria-label="Fechar demonstração">
-            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    <dialog aria-labelledby="title">
+      <div class="lightbox">
+        <button type="button" autofocus aria-label="Fechar imagem">
+          <svg><use href="#cross" /></svg></button
+        ><img alt="" />
+        <div>
+          <button id="prev" aria-label="Projeto anterior">
+            <svg class="back"><use href="#arrow" /></svg>
+          </button>
+          <h3 id="title"></h3>
+          <button id="next" aria-label="Próximo projeto">
+            <svg><use href="#arrow" /></svg>
           </button>
         </div>
-        <h2 id="demo-title"></h2>
-        <div id="sample"></div>
       </div>
     </dialog>
-    <footer>
-      <img src="./jg.svg" width="46" alt="JG" /> <span class="credit">João Pedro Gurgel</span>
-      <button type="button" id="share">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 16V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2" />
-        </svg>
-        <span aria-live="polite">Compartilhar</span>
-      </button>
-      <a href="#inicio"
-        >Voltar ao início <svg><use href="#arrow" /></svg
-      ></a>
-    </footer>
-    <div id="cinema" tabindex="-1" role="dialog" aria-label="Introdução">
-      <canvas id="particles" aria-hidden="true"></canvas>
-      <div class="intro-name">João Pedro Gurgel</div>
-      <button class="audio-toggle" data-playing="false">
-        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="audio-copy">Ativar som</span>
-      </button>
-      <button id="skip">
-        Pular intro <svg><use href="#arrow" /></svg>
-      </button>
-    </div>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

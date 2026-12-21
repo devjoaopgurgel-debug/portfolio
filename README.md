@@ -1,38 +1,17 @@
 # João Pedro Gurgel
 
-Portfólio em português feito com JavaScript, Three.js, Canvas 2D e Web Audio. A página usa recursos locais. Não precisa de chaves de API, banco de dados ou serviços de terceiros.
+Portfólio em português com uma galeria de imagens, apresentação pessoal, formação e contato direto pelo WhatsApp e GitHub.
 
-## Executar
+## Desenvolvimento
 
-Use Node.js 22.12 ou mais recente e npm. Na pasta do projeto, execute `npm ci` e depois `npm run dev`. Abra o endereço HTTP impresso no terminal.
+Use Node.js 22.12 ou superior. Execute `npm ci` e `npm run dev`. Para testar a versão otimizada, use `npm run build` e `npm run preview`. O projeto Vite é publicado pela Vercel a partir de `main`, com saída em `dist`. Não usa variáveis de ambiente.
 
-## GitHub e Vercel
+O comando `npm run offline` produz o arquivo independente `Joao-Pedro-Gurgel.html`. As fontes, imagens e scripts são incorporados. Os links externos dependem de conexão.
 
-Importe o repositório no painel da Vercel e use a raiz do projeto. O arquivo `vercel.json` seleciona Vite, executa `npm run build` e publica `dist`. Não são necessárias variáveis de ambiente. Com o GitHub conectado, a Vercel publica as atualizações da branch de produção.
+## Conteúdo e imagens
 
-## Versão offline
-
-Use `npm run offline` para criar `Joao-Pedro-Gurgel.html`. Abra o arquivo direto no navegador. As fontes, os scripts e as imagens estão incorporados.
-
-## Conteúdo
-
-- A apresentação e os cursos estão em `index.html`. Os retratos recortados em proporção 4 por 5 podem ser incluídos em `src/portraits` com os nomes `01-preta.png` e `02-branca.png`. Sem esses arquivos o site exibe o globo. As experiências anonimizadas e as ilustrações ficam em `src/experience.js`. As datas indicam meses de atividade nos projetos. As demonstrações em `src/demos.js` usam somente dados de exemplo e são reinicializadas a cada abertura.
-- As áreas, trilhas de referência e tecnologias ficam em `src/content.js`. O conjunto `knowledge` identifica os itens em Conhecimentos. Os demais itens estão no grupo Em estudo. Para mudar um item de grupo, inclua ou remova o nome exato nesse conjunto.
-- Os estilos e os pontos de ajuste para telas menores estão em `src/style.css`.
-- O arquivo `src/main.js` controla a navegação, o compartilhamento e o globo de partículas. A trilha sonora é sintetizada em `src/ambience.js`. A abertura e a interação com as esculturas ficam em `src/scene.js`, e a geometria e os reflexos estão em `src/sculpture.js`.
-
-## Interação
-
-A abertura é exibida uma vez por sessão da aba. O botão Pular intro e a tecla Esc encerram a abertura. A opção Rever intro permite reproduzi-la de novo. O site respeita a preferência de movimento reduzido. A trilha começa automaticamente quando o navegador permite. Os botões da introdução e do cabeçalho compartilham a preferência de som salva no navegador.
-
-Arraste a escultura ou use as setas do teclado com a escultura em foco. Um clique duplo ou Enter restaura a posição. Em dispositivos com renderização por software, o modelo 3D é ativado sob demanda. Sem WebGL 2, a página utiliza as imagens das quatro esculturas de `public/art`.
-
-As licenças das bibliotecas visuais e fontes distribuídas acompanham o projeto em `public/licenses`.
-
-## Formação e abertura
-
-A trilha sugerida “Agenda inteligente” reúne sete desafios de estudo com referências externas e uma demonstração da agenda comercial. Os dois cursos de João aparecem separadamente.
-
-A sequência inicial é desenhada em `src/portal.js`. Acesse `/?intro=1` para repetir a abertura, respeitando as preferências de redução de movimento. A opção “Rever intro” permite iniciá-la manualmente.
-
-A página auxiliar `/recortes.html` produz um ZIP com os recortes localmente no navegador. Ela não recebe nem armazena as fotos no servidor.
+- A apresentação, os contatos, os projetos e os cursos ficam em `index.html`. Os meses indicam atividade nos projetos. O link da formação leva à Escola Virtual da Fundação Bradesco.
+- A galeria em `src/images` reúne ilustrações das interfaces com dados de exemplo, uma composição do projeto da bancada e o modelo de reciclagem sem marcas. A imagem de compartilhamento está em `public/capa.jpg`.
+- A seção Sobre mim aceita dois retratos já recortados em `src/portraits/01-preta.png` e `src/portraits/02-branca.png`. Quando a pasta está vazia, o espaço das fotos fica oculto.
+- A escultura em `src/sculpture.js` usa Three.js. Em celulares e computadores com renderização por software, a página carrega primeiro uma imagem do mesmo modelo e ativa o 3D na interação. Setas giram o modelo, Enter restaura a posição. A galeria aceita gestos, setas e Esc.
+- A trilha de `src/ambience.js` usa Web Audio e respeita o bloqueio de reprodução automática e a preferência de silêncio. Licenças de fontes e do Three.js estão em `public/licenses`.
