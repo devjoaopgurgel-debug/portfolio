@@ -1,3 +1,4 @@
+import './ambience.js'
 import './experience.js'
 import './scene.js'
 import './content.js'
@@ -81,3 +82,26 @@ function schedule() {
 addEventListener('scroll', schedule, { passive: true })
 addEventListener('resize', schedule)
 onScroll()
+
+const share = document.querySelector('#share')
+const link = document.querySelector('link[rel=canonical]').href
+let resetLabel
+share.onclick = async () => {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'João Pedro Gurgel', url: link })
+      return
+    } catch (error) {
+      if (error.name === 'AbortError') return
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(link)
+    clearTimeout(resetLabel)
+    const label = share.querySelector('span')
+    label.textContent = 'Link copiado'
+    resetLabel = setTimeout(() => (label.textContent = 'Compartilhar'), 2200)
+  } catch {
+    window.prompt('Copie o link do portfólio', link)
+  }
+}

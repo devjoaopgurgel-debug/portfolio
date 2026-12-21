@@ -8,6 +8,7 @@ const { output } = await build({
     {
       name: 'inline-sculptures',
       transform(code, id) {
+        if (id.endsWith('/src/demos.js')) return code.replace('./art/2.webp', images[2])
         if (id.endsWith('/src/scene.js')) {
           return code.replace(
             "'url(./art/' + visible + '.webp)'",

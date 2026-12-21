@@ -1,7 +1,8 @@
 @font-face {
-  font-family: Manrope;
-  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 800;
+  font-family: SpaceGrotesk;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 300 700;
   font-display: swap;
 }
 @font-face {
@@ -307,15 +308,15 @@ nav a[aria-current]:after {
 }
 h1,
 h2 {
-  font-family: Manrope, Arial, sans-serif;
-  font-weight: 570;
-  letter-spacing: -0.054em;
+  font-family: SpaceGrotesk, Arial, sans-serif;
+  font-weight: 550;
+  letter-spacing: -0.058em;
   line-height: 1;
 }
 h1 {
   word-spacing: 0.02em;
   line-height: 1.035;
-  font-size: clamp(68px, min(7.85vw, 13.7vh), 192px);
+  font-size: clamp(68px, min(7.54vw, 13.5vh), 192px);
   margin-left: -0.046em;
   padding-right: 0.08em;
   background: linear-gradient(162deg, #fff 23%, #e7ebf2 56%, #a0aabb 92%);
@@ -517,7 +518,7 @@ h2 {
 }
 h3 {
   font:
-    550 clamp(20px, 1.6vw, 32px)/1.3 Manrope,
+    550 clamp(20px, 1.6vw, 32px)/1.3 SpaceGrotesk,
     sans-serif;
   letter-spacing: -0.035em;
 }
@@ -576,7 +577,7 @@ summary {
   gap: 3.8vw;
   padding: 2.4vw 0;
   font:
-    500 clamp(24px, 2.55vw, 59px)/1.3 Manrope,
+    500 clamp(24px, 2.55vw, 59px)/1.3 SpaceGrotesk,
     sans-serif;
   letter-spacing: -0.04em;
   transition: color 0.3s;
@@ -799,19 +800,19 @@ details > div > span:before {
 #history article {
   border-top: 1px solid var(--line);
 }
-#history button {
+#history article > button {
   width: 100%;
   justify-content: space-between;
   text-align: left;
   padding: 24px 0;
   font:
-    500 clamp(22px, 2.08vw, 40px)/1.23 Manrope,
+    500 clamp(22px, 2.08vw, 40px)/1.23 SpaceGrotesk,
     sans-serif;
   letter-spacing: -0.04em;
   color: #afb8ca;
 }
-#history button[aria-expanded='true'],
-#history button:hover {
+#history article > button[aria-expanded='true'],
+#history article > button:hover {
   color: #fff;
 }
 #history small {
@@ -821,22 +822,22 @@ details > div > span:before {
     monospace;
   letter-spacing: 0.06em;
 }
-#history button small {
+#history article > button small {
   text-transform: uppercase;
   margin-bottom: 8px;
   color: #8f9aad;
 }
-#history button[aria-expanded='true'] small {
+#history article > button[aria-expanded='true'] small {
   color: #72a8ff;
 }
-#history button svg {
+#history article > button svg {
   flex: none;
   transform: rotate(-45deg);
   transition:
     transform 0.3s,
     color 0.3s;
 }
-#history button[aria-expanded='true'] svg {
+#history article > button[aria-expanded='true'] svg {
   color: #76adff;
   transform: rotate(90deg);
 }
@@ -986,7 +987,7 @@ details > div > span:before {
   #history {
     width: 100%;
   }
-  #history button {
+  #history article > button {
     padding-block: 17px;
   }
   .work-refs {
@@ -1061,7 +1062,7 @@ footer svg {
     gap: 13px;
   }
   h1 {
-    font-size: 8.1vw;
+    font-size: 7.8vw;
   }
   details > div {
     gap: 2.5vw;
@@ -1366,4 +1367,166 @@ footer svg {
 }
 #cinema:focus {
   outline: none;
+}
+
+.audio-toggle {
+  height: 44px;
+  font-size: 14px;
+  color: #c6ccdb;
+  gap: 10px;
+  margin-right: 20px;
+  width: 103px;
+  letter-spacing: -0.025em;
+}
+.audio-toggle[hidden] {
+  display: none;
+}
+.audio-toggle:hover {
+  color: white;
+}
+.audio-toggle .equalizer {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 21px;
+}
+.equalizer i {
+  background: #729eff;
+  width: 2px;
+  height: 5px;
+  border-radius: 2px;
+}
+.equalizer i:nth-child(2) {
+  height: 10px;
+  animation-delay: -0.4s;
+}
+.equalizer i:nth-child(3) {
+  height: 15px;
+  animation-delay: -0.2s;
+}
+.equalizer i:nth-child(4) {
+  height: 9px;
+  animation-delay: -0.7s;
+}
+.equalizer i:nth-child(5) {
+  height: 5px;
+  animation-delay: -0.5s;
+}
+[data-playing='true'] .equalizer i {
+  animation-name: playing;
+  animation-iteration-count: infinite;
+  animation-duration: 0.72s;
+  animation-direction: alternate;
+  box-shadow: 0 0 6px #3781ff66;
+}
+[data-playing='false'] .equalizer:after {
+  content: '';
+  position: absolute;
+  transform: rotate(-46deg);
+  width: 20px;
+  height: 1.5px;
+  background: #d0d6e7;
+  box-shadow: 0 -2px #050609;
+}
+@keyframes playing {
+  0% {
+    height: 3px;
+  }
+  45% {
+    height: 10px;
+  }
+  80% {
+    height: 18px;
+  }
+  100% {
+    height: 12px;
+  }
+}
+#cinema .audio-toggle {
+  position: absolute;
+  left: var(--outer);
+  bottom: 6%;
+}
+.drag-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    11px Plex,
+    monospace;
+  color: #929eb5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.drag-hint svg {
+  width: 19px;
+  height: 19px;
+  color: #689aff;
+}
+@media (min-width: 1025px) and (max-width: 1250px) {
+  nav {
+    left: 45%;
+  }
+  .audio-toggle {
+    margin-right: 10px;
+  }
+}
+@media (max-width: 1024px) {
+  .actions .github span,
+  .actions .github .external {
+    display: none;
+  }
+  .actions .github {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+  .audio-toggle {
+    margin-right: 9px;
+    font-size: 13px;
+  }
+  .actions .github svg:first-child {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .actions .github {
+    width: 38px;
+    height: 38px;
+  }
+  .actions .audio-toggle {
+    margin-right: 5px;
+  }
+  .scroll {
+    display: none;
+  }
+  .drag-hint {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    gap: 6px;
+  }
+  .drag-hint svg {
+    width: 17px;
+  }
+  .switcher .counter {
+    gap: 8px;
+    margin-right: 4px;
+  }
+  .counter div {
+    width: 36px;
+  }
+  .base {
+    left: var(--outer);
+    right: var(--outer);
+  }
+}
+@media (max-width: 381px) {
+  .drag-hint {
+    font-size: 0;
+  }
+  .drag-hint svg {
+    width: 20px;
+  }
 }

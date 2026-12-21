@@ -1,10 +1,11 @@
+import { showDemo } from './demos.js'
 // Periods indicate work recorded in the projects, independently of any employment dates.
 const projects = [
   {
     date: 'Nov 2026',
     name: 'Simulação em 3D',
     description:
-      'Integrei uma simulação 3D a um sistema web para uma feira. Com um único acesso, cada participante podia acompanhar seu saldo e consultar o extrato.',
+      'Integrei uma simulação 3D a um sistema de saldo e extrato para os participantes de uma feira.',
     tools: 'React · TypeScript · PostgreSQL',
     art: 'cube',
   },
@@ -20,7 +21,7 @@ const projects = [
     date: 'Set — Out 2026',
     name: 'Página de lançamento',
     description:
-      'Criei uma página responsiva com animações de rolagem e um comparador interativo para demonstrar a aprovação de diferentes versões de um projeto.',
+      'Criei uma página com animações de rolagem e um comparador de versões para demonstrar o fluxo de aprovação.',
     tools: 'TypeScript · GSAP · Tailwind CSS',
     art: 'layers',
   },
@@ -28,7 +29,7 @@ const projects = [
     date: 'Set 2026',
     name: 'Painel de gestão',
     description:
-      'Reuni o cadastro de unidades, a importação de dados comerciais e a visão da operação em um painel com acesso por usuário.',
+      'Reuni o cadastro de unidades e os dados comerciais em um painel com acesso por usuário.',
     tools: 'Next.js · TypeScript · PostgreSQL',
     art: 'bars',
   },
@@ -44,11 +45,16 @@ history.innerHTML = projects
       <span><small>${p.date}</small>${p.name}</span>
       <svg aria-hidden="true"><use href="#arrow"/></svg>
     </button>
-    <div id="work-${i}" hidden><p>${p.description}</p><small>${p.tools}</small></div>
+    <div id="work-${i}" hidden><p>${p.description}</p><small>${p.tools}</small>
+    <button type="button" class="open-demo" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#play"/></svg> Experimentar</button>
+    </div>
   </article>`,
   )
   .join('')
-const buttons = [...history.querySelectorAll('button')]
+history.querySelectorAll('.open-demo').forEach((button, i) => {
+  button.onclick = () => showDemo(projects[i])
+})
+const buttons = [...history.querySelectorAll('article > button')]
 
 function switchProject(index) {
   buttons.forEach((button, i) => {

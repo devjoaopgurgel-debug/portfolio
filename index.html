@@ -9,6 +9,23 @@
       content="Conheça a trajetória de João Pedro Gurgel em tecnologia, inteligência artificial, desenvolvimento de sistemas e automação."
     />
     <title>João Pedro Gurgel — Tecnologia, inteligência artificial e inovação</title>
+    <link rel="canonical" href="https://joao-pedro-gurgel.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://joao-pedro-gurgel.vercel.app/" />
+    <meta property="og:title" content="João Pedro Gurgel — Portfólio" />
+    <meta
+      property="og:description"
+      content="Projetos interativos, desenvolvimento web e inteligência artificial."
+    />
+    <meta property="og:image" content="https://joao-pedro-gurgel.vercel.app/capa.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="João Pedro Gurgel e o monograma metálico JG com anéis azuis."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./jg.svg" type="image/svg+xml" />
     <link rel="preload" href="./art/0.webp" as="image" />
     <link rel="stylesheet" href="./src/style.css" />
@@ -47,16 +64,18 @@
         <a href="#formacao">Formação</a>
       </nav>
       <div class="actions">
+        <button class="audio-toggle" data-playing="false">
+          <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="audio-copy">Ativar som</span>
+        </button>
         <a
           class="github"
           href="https://github.com/devjoaopgurgel-debug"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub de João Pedro Gurgel (nova aba)"
-          ><svg aria-hidden="true"><use href="#github-mark" /></svg>GitHub<svg
-            class="external"
-            aria-hidden="true"
-          >
+          ><svg aria-hidden="true"><use href="#github-mark" /></svg><span>GitHub</span
+          ><svg class="external" aria-hidden="true">
             <use href="#arrow" /></svg
         ></a>
         <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">
@@ -89,8 +108,8 @@
             e inovação.
           </p>
           <div class="buttons">
-            <a class="cta" href="#sobre"
-              >Minha história<svg class="down"><use href="#arrow" /></svg
+            <a class="cta" href="#atuacao"
+              >Ver projetos<svg class="down"><use href="#arrow" /></svg
             ></a>
             <button id="replay">
               <svg><use href="#play" /></svg>Rever intro
@@ -98,7 +117,13 @@
           </div>
         </div>
         <div class="base">
-          <a class="scroll" href="#sobre"><span></span>Role para explorar</a>
+          <a class="scroll" href="#sobre"><span></span>Minha história</a>
+          <div class="drag-hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3 9 6m3-3 3 3M12 21l3-3m-3 3-3-3M3 12l3-3m-3 3 3 3m15-3-3-3m3 3-3 3" />
+              <circle cx="12" cy="12" r="1.5" /></svg
+            >Arraste para girar
+          </div>
           <div class="switcher" role="group" aria-label="Alterar escultura">
             <div class="counter">
               <span id="number" aria-live="polite" aria-atomic="true">01</span>
@@ -200,14 +225,36 @@
         </div>
       </section>
     </main>
+    <dialog id="demo" aria-labelledby="demo-title">
+      <div class="demo-body">
+        <div class="demo-bar">
+          <span>Demonstração · Dados de exemplo</span>
+          <button type="button" class="circle" autofocus aria-label="Fechar demonstração">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <h2 id="demo-title"></h2>
+        <div id="sample"></div>
+      </div>
+    </dialog>
     <footer>
-      <img src="./jg.svg" width="46" alt="JG" /> João Pedro Gurgel
+      <img src="./jg.svg" width="46" alt="JG" /> <span class="credit">João Pedro Gurgel</span>
+      <button type="button" id="share">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 16V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2" />
+        </svg>
+        <span aria-live="polite">Compartilhar</span>
+      </button>
       <a href="#inicio"
         >Voltar ao início <svg><use href="#arrow" /></svg
       ></a>
     </footer>
     <div id="cinema" tabindex="-1" role="dialog" aria-label="Introdução">
       <canvas id="particles"></canvas>
+      <button class="audio-toggle" data-playing="false">
+        <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="audio-copy">Ativar som</span>
+      </button>
       <button id="skip">
         Pular intro <svg><use href="#arrow" /></svg>
       </button>
