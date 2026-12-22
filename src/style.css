@@ -599,13 +599,7 @@ dialog::backdrop {
     font-size: 10.5vw;
   }
   footer .links {
-    flex-wrap: wrap;
-    gap: 20px 24px;
     margin: 34px 0 66px;
-  }
-  footer .links .primary {
-    flex-basis: 100%;
-    justify-content: center;
   }
   .end {
     flex-wrap: wrap;

@@ -11,7 +11,7 @@ O comando `npm run offline` produz o arquivo independente `Joao-Pedro-Gurgel.htm
 ## Conteúdo e imagens
 
 - A apresentação, os contatos, os projetos e os cursos ficam em `index.html`. Em Formação, os cursos concluídos e os próximos ficam em blocos separados.
-- O currículo é editado em `curriculo/index.html` e gerado com `node scripts/curriculo.mjs` (usa o Chrome instalado). A versão pública não traz o e-mail.
+- O currículo é editado em `curriculo/index.html` e gerado com `node scripts/curriculo.mjs` (usa o Chrome instalado). Ele não é publicado no site.
 - A máquina 3D (`src/machine`, página `maquina/`) é o modelo real do simulador, sem marca, login ou rede. É compilada separadamente para não pesar na página principal.
 - A Crava abre ao vivo de https://cravabr.vercel.app/ dentro do portfólio; se aquele site bloquear iframes, o botão deixa de funcionar.
 - As capas em `src/images` são da Crava, da agenda recriada e da máquina.
