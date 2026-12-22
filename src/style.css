@@ -112,6 +112,11 @@ svg {
 .whatsapp-logo {
   fill: #25d366;
 }
+.mail-logo {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
 .primary .whatsapp-logo {
   fill: #0f8a43;
 }
@@ -1414,3 +1419,9 @@ footer .links {
   margin-inline: calc(50% - 50vw);
 }
 
+
+/* The e-mail is long: on narrow screens it drops to its own line. */
+#contato .links {
+  flex-wrap: wrap;
+  row-gap: 14px;
+}
