@@ -21,10 +21,14 @@ export const introDone = new Promise((resolve) => {
     done = true;
     clearTimeout(timer);
     removeEventListener("keydown", onKey);
-    intro.classList.add("leaving");
-    // The page underneath starts its own entrance while the curtain lifts.
+    // Build the page under the opening first, then lift the curtain on a
+    // later frame, so the one heavy layout never interrupts the movement.
+    intro.classList.add("closing");
     root.classList.remove("intro");
-    setTimeout(() => intro.remove(), calm ? 0 : 800);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => intro.classList.add("leaving")),
+    );
+    setTimeout(() => intro.remove(), calm ? 50 : 900);
     resolve();
   }
   function onKey(e) {

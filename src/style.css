@@ -686,7 +686,7 @@ dialog::backdrop {
   display: none;
 }
 .intro #intro,
-#intro.leaving {
+#intro.closing {
   display: grid;
   place-items: center;
   position: fixed;
@@ -700,7 +700,13 @@ dialog::backdrop {
 .intro body {
   overflow: hidden;
 }
-#intro.leaving {
+/* While the opening plays the page is not laid out at all, so the phone only
+   works on the opening; it is built once, just before the curtain lifts. */
+.intro body > header,
+.intro body > main {
+  content-visibility: hidden;
+}
+#intro.closing {
   pointer-events: none;
 }
 .intro-in {
@@ -1407,3 +1413,4 @@ footer .links {
 .marquee {
   margin-inline: calc(50% - 50vw);
 }
+

@@ -116,4 +116,6 @@ addEventListener(
   },
   { passive: true },
 );
-onScroll();
+// Measure only after the opening: measuring while the page loads forces the
+// browser to lay out everything at once, which stalls phones.
+introDone.then(() => requestAnimationFrame(onScroll));
