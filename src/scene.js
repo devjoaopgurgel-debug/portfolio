@@ -26,7 +26,8 @@ function draw(now) {
   if (active && !drag && now - last < 33) return request();
   if (active) clock += Math.min(now - last, 65) * 0.001;
   last = now;
-  const lag = active ? 0.18 : 1;
+  // With reduced motion nothing moves by itself, but dragging still glides.
+  const lag = software ? 1 : 0.18;
   rx += (x + mx - rx) * lag;
   ry += (y + my - ry) * lag;
   const scroll = reduced.matches ? 0 : Math.min(1, scrollY / innerHeight);
@@ -37,7 +38,8 @@ function draw(now) {
     Math.hypot(rx, ry) + scroll,
   );
   art.classList.add("loaded");
-  if (active) request();
+  const settling = Math.hypot(x + mx - rx, y + my - ry) > 0.001;
+  if (active || settling) request();
 }
 async function enable() {
   if (model || loading) return;
@@ -119,5 +121,5 @@ addEventListener("resize", () => {
 });
 document.addEventListener("visibilitychange", request);
 reduced.onchange = request;
-if (!reduced.matches && innerWidth > 760 && !navigator.connection?.saveData)
+if (innerWidth > 760 && !navigator.connection?.saveData)
   setTimeout(enable, 1250);

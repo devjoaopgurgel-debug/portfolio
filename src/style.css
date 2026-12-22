@@ -103,6 +103,18 @@ svg {
 .icons {
   display: none;
 }
+.logo {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: none;
+}
+.whatsapp-logo {
+  fill: #25d366;
+}
+.primary .whatsapp-logo {
+  fill: #0f8a43;
+}
 .up {
   transform: rotate(-45deg);
 }
@@ -140,18 +152,18 @@ header {
   position: sticky !important;
   top: 0;
   justify-content: space-between;
-  height: clamp(90px, 8.6vw, 132px);
+  /* The height never changes: a bar that shrinks on scroll moves the page
+     under it and fights the scroll position. */
+  height: clamp(78px, 5.4vw, 96px);
   font-size: clamp(14px, 1.03vw, 18px);
   z-index: 3;
-  transition: height 0.35s;
 }
 header::before {
   content: "";
   position: absolute;
   inset: 0 calc(50% - 50vw);
   z-index: -1;
-  background: #000000c4;
-  backdrop-filter: blur(14px);
+  background: #000;
   border-bottom: 1px solid #1c1c1c;
   opacity: 0;
   transition: opacity 0.35s;
@@ -159,13 +171,18 @@ header::before {
 header.scrolled::before {
   opacity: 1;
 }
-@media (min-width: 761px) {
-  header.scrolled {
-    height: 76px;
-  }
+/* Reading progress along the bottom edge of the bar. */
+header::after {
+  content: "";
+  position: absolute;
+  inset: auto calc(50% - 50vw) 0;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(var(--read, 0));
+  transform-origin: left;
 }
 .brand img {
-  width: clamp(40px, 3.6vw, 64px);
+  width: clamp(40px, 3.1vw, 54px);
   transition: transform 0.55s;
 }
 .brand:hover img {
@@ -319,6 +336,7 @@ h1 em {
   opacity: 0;
 }
 .chapter {
+  scroll-margin-top: 28px;
   border-top: 1px solid var(--line);
   padding: clamp(58px, 6vw, 126px) 0 clamp(75px, 8vw, 165px);
 }
@@ -492,8 +510,8 @@ dialog::backdrop {
     padding: 9px 14px;
   }
   .github svg {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
   }
   #menu {
     display: grid;
@@ -1177,12 +1195,23 @@ article button[data-demo] {
 nav a {
   position: relative;
 }
+@media (min-width: 761px) {
+  nav a {
+    padding: 12px 0;
+  }
+  nav a[data-here] {
+    color: #fff;
+  }
+  nav a:hover::after {
+    transform: none;
+  }
+}
 nav a::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -9px;
+  bottom: 2px;
   height: 2px;
   border-radius: 2px;
   background: var(--blue);

@@ -37,7 +37,7 @@ input,select,textarea{width:100%;padding:9px 11px;border:1px solid #a5aea7;borde
 .d{background:#fff;min-height:270px;padding:9px;min-width:0}
 .month .d{min-height:102px}
 .day .d{min-height:230px}
-.d.off{background:#f7f8f6;color:#727a75}
+.d.off{background:#f7f8f6;color:#646c67}
 .d header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px}
 .d header b{display:inline-grid;place-items:center;min-width:27px;height:27px;border-radius:50%;font-size:15px}
 .now header b{background:var(--act);color:#fff}
@@ -53,6 +53,30 @@ input,select,textarea{width:100%;padding:9px 11px;border:1px solid #a5aea7;borde
 .kpis .panel{margin:0}
 .kpis strong{display:block;font-size:30px;line-height:1.2}
 .kpis .hero{background:#263c33;color:#f6faf6}
+.ev{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.ev:hover{transform:translateY(-1px);box-shadow:0 4px 12px #0002}
+.ev[draggable]{cursor:grab}
+.ev.fresh{animation:pop .5s}
+@keyframes pop{from{transform:scale(.92);opacity:.3}}
+.d{transition:background .15s}
+.d.over{background:var(--lite);box-shadow:inset 0 0 0 2px var(--act)}
+.d header .go-day{padding:0 4px;font-size:13px;background:none}
+.go-day:hover b{background:var(--lite)}.now .go-day:hover b{background:var(--act)}
+.list section{padding:12px 0;border-top:1px solid var(--line)}
+.list h3,.picked h3{font-size:14px;margin:0 0 8px}
+.picker{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:14px 0;text-align:center;font-size:13px;color:var(--soft)}
+.picker button{border:0;padding:8px 0 6px;color:var(--ink);font-size:15px;min-height:46px}
+.picker button.off{color:#646c67}.picker button.now{font-weight:700;color:var(--act)}
+.picker [aria-pressed=true]{background:var(--act)!important;color:#fff!important}
+.picker i{display:flex;justify-content:center;gap:3px;height:6px;margin-top:3px}
+.picker i span{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.picker [aria-pressed=true] i span{background:#fff}
+.info{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:14px 0 20px}
+.info dt{color:var(--soft)}.info dd{margin:0}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50%;background:#171a18;color:#fff;border-radius:30px;padding:9px 10px 9px 20px;display:flex;gap:12px;align-items:center;z-index:5;box-shadow:0 10px 30px #0004;width:max-content;max-width:94vw}
+.toast[hidden]{display:none}
+.toast button{background:#33473d;border:0;color:#fff;border-radius:20px;padding:6px 14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .empty{text-align:center;padding:34px 12px;color:var(--soft)}
 .board{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
 .col{background:#eceeea;border-radius:10px;padding:11px;min-height:310px;border-top:3px solid var(--s)}
@@ -77,12 +101,7 @@ aside{position:fixed;top:auto;bottom:0;left:0;right:0;height:62px;flex-direction
 aside b,aside small{display:none}
 aside button{text-align:center;font-size:14px}
 main{padding-top:20px}
-.week,.day{grid-template-columns:1fr}
-.week .d{min-height:0}
-.month .d{min-height:62px;padding:4px}
-.month .d header{margin:0;flex-direction:column}
-.month .d header button,.month .d header span{display:none}
-.month .ev{font-size:0;padding:3px;margin:2px 0;height:8px}
+.toast{bottom:74px}
 .kpis{grid-template-columns:1fr 1fr}
 .search{max-width:none}
 .board{grid-template-columns:repeat(5,210px)}
@@ -95,9 +114,10 @@ main{padding-top:20px}
 <button data-page="inicio">Visão geral</button>
 <button data-page="agenda">Agenda</button>
 <button data-page="funil">Funil</button>
-<small>Versão de demonstração. Nada é salvo.</small>
+<small>Dados de exemplo. Nada é salvo.</small>
 </aside>
 <main></main>
+<div class="toast" role="status" hidden></div>
 <dialog><form novalidate></form></dialog>
 <script>
 "use strict";
@@ -114,7 +134,42 @@ const fmt=(k,o)=>day(k).toLocaleDateString("pt-BR",o).replace(".","");
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const today=key(new Date());
-let page="agenda",view="week",date=today,type="",query="",events=[],deals=[],id=0;
+const small=matchMedia("(max-width:820px)");
+let page="agenda",view="month",date=today,type="",query="",id=0,fresh=0;
+// The sample week shown on the project cover, always placed in the current week.
+const week=monday(today);
+let events=[
+  [0,"09:00","10:30","Visita técnica","Visita","Centro","REALIZADA"],
+  [1,"14:00","15:00","Apresentação de proposta","Reunião","Sala 2","PENDENTE"],
+  [2,"10:00","10:30","Retorno de orçamento","Ligação","Telefone","PENDENTE"],
+  [2,"16:00","17:00","Reunião de equipe","Reunião","Videochamada","PENDENTE"],
+  [3,"09:30","11:00","Visita ao local","Visita","Zona sul","CANCELADA","Cliente pediu para remarcar"],
+  [4,"08:30","09:00","Enviar relatório","Tarefa","E-mail","PENDENTE"],
+  [4,"15:00","16:00","Alinhamento semanal","Reunião","Sala 1","PENDENTE"],
+].map(([n,from,to,title,type,place,status,reason=""])=>({id:++id,date:add(week,n),from,to,title,type,place,status,reason}));
+let deals=[["Projeto de site",8500,"PROSPECCAO"],["Pacote anual",18000,"PROSPECCAO"],["Manutenção mensal",12400,"ORCAMENTO"],["Projeto de sinalização",6200,"NEGOCIACAO"],["Contrato de suporte",9600,"GANHO"]].map(([title,value,stage])=>({id:++id,title,value,stage}));
+
+// Every change goes through here, so it can always be undone.
+const toast=$(".toast");let timer;
+function change(message,apply){
+  const before=JSON.stringify([events,deals]);
+  apply();draw();fresh=0;
+  say(message,()=>{[events,deals]=JSON.parse(before);draw()});
+}
+function say(message,undo){
+  clearTimeout(timer);toast.hidden=false;
+  toast.replaceChildren(message,undo?el("button",{onclick:()=>{toast.hidden=true;undo()}},"Desfazer"):" ");
+  timer=setTimeout(()=>toast.hidden=true,6000);
+}
+const OFF=["NAO_REALIZADA","CANCELADA"];
+const clash=(v,self)=>!OFF.includes(v.status)&&events.find(o=>o.id!==self&&o.date===v.date&&!OFF.includes(o.status)&&v.from<o.to&&v.to>o.from);
+function moveTo(eventId,k){
+  const e=events.find(o=>String(o.id)===eventId);
+  if(!e||e.date===k)return;
+  const hit=clash({...e,date:k},e.id);
+  if(hit)return say("Conflito de horário com “"+hit.title+"”.");
+  change("Remarcado para "+fmt(k,{weekday:"long",day:"numeric"})+".",()=>{e.date=k;fresh=e.id});
+}
 
 // Small element builder. Text always goes through text nodes, never innerHTML.
 function el(tag,props={},...kids){
@@ -129,24 +184,46 @@ function el(tag,props={},...kids){
 }
 const seg=(opts,cur,set)=>el("div",{class:"seg"},Object.entries(opts).map(([k,t])=>el("button",{"aria-pressed":String(k===cur),onclick:()=>{set(k);draw()}},t)));
 const sorted=l=>l.sort((a,b)=>(a.date+a.from).localeCompare(b.date+b.from));
-const card=e=>el("button",{class:"ev "+e.status,title:STATUS[e.status],onclick:()=>editEvent(e)},el("b",{},e.title),e.from+"–"+e.to+" · "+e.type);
+const card=e=>el("button",{class:"ev "+e.status+(e.id===fresh?" fresh":""),title:STATUS[e.status],draggable:"true",ondragstart:x=>x.dataTransfer.setData("text/plain",String(e.id)),onclick:()=>details(e)},el("b",{},e.title),e.from+"–"+e.to+" · "+e.type);
 
 function agenda(){
-  const first=date.slice(0,7)+"-01",start=view==="month"?monday(first):view==="week"?monday(date):date;
-  const days=Array.from({length:{day:1,week:7,month:42}[view]},(_,i)=>add(start,i));
+  const list=view==="list",span=view==="week"?"week":view==="day"?"day":"month";
+  const first=date.slice(0,7)+"-01",start=span==="month"?monday(first):span==="week"?monday(date):date;
+  const days=Array.from({length:{day:1,week:7,month:42}[span]},(_,i)=>add(start,i));
   const shown=sorted(events.filter(e=>(!type||e.type===type)&&(e.title+" "+e.place).toLowerCase().includes(query.toLowerCase())));
-  const move=n=>{if(view==="month"){const d=day(first);d.setMonth(d.getMonth()+n);date=key(d)}else date=add(date,n*(view==="week"?7:1));draw()};
+  const move=n=>{if(span==="month"){const d=day(first);d.setMonth(d.getMonth()+n);date=key(d)}else date=add(date,n*(span==="week"?7:1));draw()};
   const inside=shown.filter(e=>days.includes(e.date)).length;
   const search=el("input",{class:"search",type:"search",placeholder:"Buscar compromisso ou local…","aria-label":"Buscar",value:query,oninput:e=>{query=e.target.value;const p=e.target.selectionStart;draw();const s=$(".search");s.focus();s.setSelectionRange(p,p)}});
   return [el("div",{class:"top"},el("h1",{},"Agenda"),el("button",{class:"go",onclick:()=>editEvent({date})},"+ Novo compromisso")),
   el("section",{class:"panel bar"},seg({"":"Todos",...Object.fromEntries(TYPES.map(t=>[t,t]))},type,k=>type=k),search),
   el("section",{class:"panel"},el("div",{class:"bar"},el("h2",{},cap(fmt(date,{month:"long",year:"numeric"}))),
     el("div",{class:"seg"},el("button",{"aria-label":"Período anterior",onclick:()=>move(-1)},"‹"),el("button",{onclick:()=>{date=today;draw()}},"Hoje"),el("button",{"aria-label":"Próximo período",onclick:()=>move(1)},"›")),
-    seg({day:"Dia",week:"Semana",month:"Mês"},view,k=>view=k),el("span",{},inside+(inside===1?" compromisso":" compromissos"))),
+    seg({day:"Dia",week:"Semana",month:"Mês",list:"Lista"},view,k=>view=k),el("span",{},inside+(inside===1?" compromisso":" compromissos"))),
+  list?listView(days,shown):small.matches&&view!=="day"?picker(days,shown,first):
   el("div",{class:"grid "+view},days.map(k=>{const l=shown.filter(e=>e.date===k);
-    return el("section",{class:"d"+(k===today?" now":"")+(view==="month"&&k.slice(0,7)!==first.slice(0,7)?" off":"")},
-      el("header",{},el("span",{},el("b",{},String(+k.slice(8)))," ",el("span",{},fmt(k,{weekday:"short"}))),el("button",{"aria-label":"Novo compromisso em "+fmt(k,{day:"numeric",month:"long"}),onclick:()=>editEvent({date:k})},"+")),
+    return el("section",{class:"d"+(k===today?" now":"")+(view==="month"&&k.slice(0,7)!==first.slice(0,7)?" off":""),onclick:x=>x.target===x.currentTarget&&editEvent({date:k}),
+      ondragover:x=>{x.preventDefault();x.currentTarget.classList.add("over")},ondragleave:x=>x.currentTarget.contains(x.relatedTarget)||x.currentTarget.classList.remove("over"),ondrop:x=>{x.preventDefault();x.currentTarget.classList.remove("over");moveTo(x.dataTransfer.getData("text/plain"),k)}},
+      el("header",{},el("button",{class:"go-day",title:"Ver este dia",onclick:()=>{date=k;view="day";draw()}},el("b",{},String(+k.slice(8)))," ",el("span",{},fmt(k,{weekday:"short"}))),el("button",{"aria-label":"Novo compromisso em "+fmt(k,{day:"numeric",month:"long"}),onclick:()=>editEvent({date:k})},"+")),
       l.map(card),!l.length&&el("button",{class:"free",onclick:()=>editEvent({date:k})},"Livre"))})))];
+}
+const heading=k=>el("h3",{},cap(fmt(k,{weekday:"long",day:"numeric",month:"long"})));
+function listView(days,shown){
+  const filled=days.map(k=>[k,shown.filter(e=>e.date===k)]).filter(([,l])=>l.length);
+  return el("div",{class:"list",style:"margin-top:16px"},filled.length?filled.map(([k,l])=>el("section",{},heading(k),l.map(card))):el("p",{class:"empty"},"Nenhum compromisso no período."));
+}
+// Phones get a compact calendar and the appointments of the chosen day.
+function picker(days,shown,first){
+  const l=shown.filter(e=>e.date===date);
+  return el("div",{},el("div",{class:"picker"},[..."STQQSSD"].map(d=>el("span",{"aria-hidden":"true"},d)),days.map(k=>el("button",{class:(k===today?"now":"")+(view==="month"&&k.slice(0,7)!==first.slice(0,7)?" off":""),"aria-pressed":String(k===date),"aria-label":fmt(k,{day:"numeric",month:"long"}),onclick:()=>{date=k;draw()}},String(+k.slice(8)),el("i",{},shown.filter(e=>e.date===k).slice(0,3).map(e=>el("span",{class:e.status})))))),
+    el("div",{class:"picked"},heading(date),l.length?l.map(card):el("button",{class:"free",onclick:()=>editEvent({date})},"Dia livre. Toque para marcar.")));
+}
+function details(e){
+  const row=(t,v)=>v?[el("dt",{},t),el("dd",{},v)]:[];
+  const body=el("div",{},el("h2",{},e.title),el("dl",{class:"info"},row("Quando",cap(fmt(e.date,{weekday:"long",day:"numeric",month:"long"}))+", "+e.from+"–"+e.to),row("Tipo",e.type),row("Local",e.place),row("Situação",STATUS[e.status]),row("Motivo",OFF.includes(e.status)&&e.reason)));
+  form.onsubmit=x=>x.preventDefault();
+  form.replaceChildren(body,el("div",{class:"acts"},el("button",{type:"button",onclick:()=>dlg.close()},"Voltar"),el("button",{type:"button",onclick:()=>{dlg.close();editEvent(e)}},"Editar"),
+    e.status==="PENDENTE"&&el("button",{type:"button",class:"go",onclick:()=>{dlg.close();change("Marcado como realizado.",()=>{e.status="REALIZADA";fresh=e.id})}},"Marcar como realizado")));
+  dlg.showModal();
 }
 function overview(){
   const w=monday(today),week=events.filter(e=>e.date>=w&&e.date<=add(w,6)),done=week.filter(e=>e.status==="REALIZADA").length;
@@ -161,10 +238,10 @@ function funnel(){
   return [el("div",{class:"top"},el("h1",{},"Funil"),el("button",{class:"go",onclick:newDeal},"+ Nova oportunidade")),
   el("div",{class:"board"},Object.entries(STAGES).map(([s,[name,color]])=>{const l=deals.filter(d=>d.stage===s);
     return el("section",{class:"col",style:"--s:"+color,ondragover:e=>{e.preventDefault();e.currentTarget.classList.add("over")},ondragleave:e=>e.currentTarget.classList.remove("over"),
-      ondrop:e=>{e.preventDefault();const d=deals.find(d=>String(d.id)===e.dataTransfer.getData("text/plain"));if(d)d.stage=s;draw()}},
+      ondrop:e=>{e.preventDefault();const d=deals.find(d=>String(d.id)===e.dataTransfer.getData("text/plain"));if(d&&d.stage!==s)change("Movido para "+name+".",()=>d.stage=s);else draw()}},
       el("h2",{},name,el("span",{},String(l.length))),
       l.map(d=>el("div",{class:"deal",draggable:"true",ondragstart:e=>e.dataTransfer.setData("text/plain",String(d.id))},el("b",{},d.title),el("div",{},money(d.value)),
-        el("select",{"aria-label":"Etapa de "+d.title,onchange:e=>{d.stage=e.target.value;draw()}},Object.entries(STAGES).map(([k,[n]])=>el("option",{value:k,selected:k===s},n))))))})),
+        el("select",{"aria-label":"Etapa de "+d.title,onchange:e=>change("Movido para "+STAGES[e.target.value][0]+".",()=>d.stage=e.target.value)},Object.entries(STAGES).map(([k,[n]])=>el("option",{value:k,selected:k===s},n))))))})),
   !deals.length&&el("p",{class:"empty"},"Crie uma oportunidade e arraste entre as etapas.")];
 }
 function draw(){
@@ -175,8 +252,8 @@ const field=(t,n,cls)=>el("label",{class:cls},t,n);
 const options=(o,cur)=>Object.entries(o).map(([k,t])=>el("option",{value:k,selected:k===cur},t));
 function open(title,fields,save,remove){
   const err=el("p",{class:"err",role:"alert"});
-  form.replaceChildren(el("h2",{},title),...fields,err,el("div",{class:"acts"},remove&&el("button",{type:"button",class:"del",onclick:()=>{remove();dlg.close();draw()}},"Excluir"),el("button",{type:"button",onclick:()=>dlg.close()},"Voltar"),el("button",{class:"go"},"Salvar")));
-  form.onsubmit=e=>{e.preventDefault();const m=save(Object.fromEntries(new FormData(form)));if(m)return void(err.textContent=m);dlg.close();draw()};
+  form.replaceChildren(el("h2",{},title),...fields,err,el("div",{class:"acts"},remove&&el("button",{type:"button",class:"del",onclick:()=>{dlg.close();change("Excluído.",remove)}},"Excluir"),el("button",{type:"button",onclick:()=>dlg.close()},"Voltar"),el("button",{class:"go"},"Salvar")));
+  form.onsubmit=e=>{e.preventDefault();const m=save(Object.fromEntries(new FormData(form)));if(typeof m==="string")return void(err.textContent=m);dlg.close();change("Salvo.",m)};
   dlg.showModal();
 }
 function editEvent(e){
@@ -196,19 +273,20 @@ function editEvent(e){
     if(v.title.length<2)return"Informe um título.";
     if(!v.date||!v.from||!v.to)return"Informe a data e os horários.";
     if(v.to<=v.from)return"O horário final deve ser depois do inicial.";
-    const off=["NAO_REALIZADA","CANCELADA"].includes(v.status);
+    const off=OFF.includes(v.status);
     if(off&&!v.reason)return"Informe o motivo.";
-    const hit=!off&&events.find(o=>o.id!==e.id&&o.date===v.date&&!["NAO_REALIZADA","CANCELADA"].includes(o.status)&&v.from<o.to&&v.to>o.from);
+    const hit=clash(v,e.id);
     if(hit)return"Conflito de horário com “"+hit.title+"” ("+hit.from+"–"+hit.to+").";
-    if(e.id)Object.assign(e,v);else events.push({...v,id:++id});
-    date=v.date;
-  },e.id&&(()=>events=events.filter(o=>o!==e)));
+    return()=>{if(e.id)Object.assign(e,v);else events.push({...v,id:++id});fresh=e.id||id;date=v.date};
+  },e.id&&(()=>{events=events.filter(o=>o.id!==e.id)}));
 }
 function newDeal(){
   open("Nova oportunidade",[field("Título",el("input",{name:"title",maxlength:80,placeholder:"Ex.: Proposta de serviço",autofocus:true})),field("Valor (R$)",el("input",{name:"value",type:"number",min:0,step:"0.01",value:0}))],
-  v=>{v.title=v.title.trim();if(v.title.length<2)return"Informe um título.";const n=Number(v.value);if(!(n>=0))return"Informe um valor válido.";deals.push({id:++id,title:v.title,value:n,stage:"PROSPECCAO"})});
+  v=>{v.title=v.title.trim();if(v.title.length<2)return"Informe um título.";const n=Number(v.value);if(!(n>=0))return"Informe um valor válido.";return()=>deals.push({id:++id,title:v.title,value:n,stage:"PROSPECCAO"})});
 }
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{page=b.dataset.page;draw()});
+small.onchange=draw;
+dlg.onclick=e=>{const r=dlg.getBoundingClientRect();if(e.target===dlg&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dlg.close()};
 draw();
 </script>
 </body>

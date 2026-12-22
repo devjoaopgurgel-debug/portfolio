@@ -98,7 +98,9 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 let ticking = false;
 function onScroll() {
   ticking = false;
-  header.classList.toggle("scrolled", scrollY > 40);
+  header.classList.toggle("scrolled", scrollY > 8);
+  const length = document.documentElement.scrollHeight - innerHeight;
+  header.style.setProperty("--read", length > 0 ? Math.min(1, scrollY / length).toFixed(4) : 0);
   const box = meet.getBoundingClientRect();
   const raw = (innerHeight * 0.55 - box.top) / (box.height - innerHeight * 0.45);
   const p = still.matches ? 1 : Math.min(1, Math.max(0, raw / 0.85));
