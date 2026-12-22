@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joao-pedro-gurgel.vercel.app/sitemap.xml

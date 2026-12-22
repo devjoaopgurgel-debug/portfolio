@@ -62,6 +62,7 @@ function openDemo(url, title) {
   frame.title = title;
   frame.src = url;
   demo.append(frame);
+  demo.querySelector(".full").href = url;
   demo.showModal();
 }
 document.querySelectorAll("[data-demo], a.try").forEach((el) => {

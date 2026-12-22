@@ -21,6 +21,7 @@ const html = output
     './mark.svg',
     'data:image/svg+xml;base64,' + readFileSync('public/mark.svg').toString('base64'),
   )
+  .replaceAll("./Curriculo-", "https://joao-pedro-gurgel.vercel.app/Curriculo-")
   .replaceAll("./agenda/", "https://joao-pedro-gurgel.vercel.app/agenda/")
   .replaceAll("./maquina/", "https://joao-pedro-gurgel.vercel.app/maquina/")
   .replace(/<link rel="stylesheet"[^>]*>/, () => '<style>' + css + '</style>')

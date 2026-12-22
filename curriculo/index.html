@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Currículo — João Pedro Pereira Gurgel</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: Instrument;
+        src: url("../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2");
+        font-style: italic;
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 210mm;
+        min-height: 296mm;
+        padding: 12mm 17mm 8mm;
+        font: 400 9.2pt/1.42 Inter, sans-serif;
+        color: #22262c;
+        print-color-adjust: exact;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      header {
+        border-bottom: 1.5pt solid #111;
+        padding-bottom: 4.5mm;
+      }
+      h1 {
+        font-size: 33pt;
+        line-height: 1;
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        word-spacing: 0.12em;
+        color: #0c0e11;
+      }
+      h1 em {
+        font: italic 400 38pt/1 Instrument, serif;
+        letter-spacing: -0.02em;
+      }
+      .role {
+        font-size: 11.5pt;
+        font-weight: 500;
+        color: #1f5fbf;
+        margin: 2mm 0 2.8mm;
+      }
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1mm 5mm;
+        list-style: none;
+        font-size: 8.4pt;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 34mm 1fr;
+        gap: 6mm;
+        padding: 3.6mm 0;
+        border-bottom: 0.5pt solid #d5d9df;
+      }
+      section:last-child {
+        border: 0;
+      }
+      h2 {
+        font-size: 9.6pt;
+        font-weight: 600;
+        color: #1f5fbf;
+      }
+      article + article {
+        margin-top: 2.8mm;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4mm;
+      }
+      h3 {
+        font-size: 11pt;
+        font-weight: 600;
+        color: #0c0e11;
+      }
+      .when,
+      .tech {
+        font-size: 8.6pt;
+        color: #5a626d;
+      }
+      article ul {
+        padding-left: 4mm;
+        margin: 0.8mm 0;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 30mm 1fr;
+        gap: 1.2mm 4mm;
+      }
+      dt {
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>João Pedro Pereira <em>Gurgel</em></h1>
+      <p class="role">Desenvolvimento web e automação com inteligência artificial</p>
+      <ul class="contact">
+        <!--email-->
+        <li><a href="https://wa.me/5585997174723">WhatsApp (85) 99717-4723</a></li>
+        <li><a href="https://joao-pedro-gurgel.vercel.app">joao-pedro-gurgel.vercel.app</a></li>
+        <li><a href="https://github.com/devjoaopgurgel-debug">github.com/devjoaopgurgel-debug</a></li>
+      </ul>
+    </header>
+    <section>
+      <h2>Resumo</h2>
+      <p>
+        Desenvolvo sistemas para a web e uso inteligência artificial para
+        automatizar o que é repetitivo. Já levei projetos da ideia à publicação,
+        entre eles um sistema comercial com banco de dados e um simulador em 3D.
+        Busco uma oportunidade em desenvolvimento web ou automação de processos.
+      </p>
+    </section>
+    <section>
+      <h2>Projetos</h2>
+      <div>
+        <article>
+          <div class="top">
+            <h3>Agenda comercial</h3>
+            <span class="when">set. a dez. de 2026</span>
+          </div>
+          <ul>
+            <li>Sistema web feito para uma empresa, com agenda, funil de vendas, metas e relatórios.</li>
+            <li>Acesso com login, convites para a equipe e banco de dados PostgreSQL.</li>
+          </ul>
+          <p class="tech">Next.js, React, TypeScript, PostgreSQL, Tailwind CSS</p>
+        </article>
+        <article>
+          <div class="top">
+            <h3>Máquina de reciclagem 3D</h3>
+            <span class="when">nov. de 2026</span>
+          </div>
+          <ul>
+            <li>Simulador interativo que mostra a máquina por dentro, desmonta as peças e reproduz o ciclo de reciclagem.</li>
+            <li>Funciona direto no navegador, no computador e no celular.</li>
+          </ul>
+          <p class="tech">Three.js, React, TypeScript</p>
+        </article>
+        <article>
+          <div class="top">
+            <h3>Crava</h3>
+            <span class="when">set. a out. de 2026</span>
+          </div>
+          <ul>
+            <li>Página de lançamento com animações guiadas pela rolagem e demonstrações interativas.</li>
+          </ul>
+          <p class="tech">Next.js, TypeScript, GSAP, Tailwind CSS · <a href="https://cravabr.vercel.app">cravabr.vercel.app</a></p>
+        </article>
+      </div>
+    </section>
+    <section>
+      <h2>Conhecimentos</h2>
+      <dl>
+        <dt>Linguagens</dt>
+        <dd>JavaScript, TypeScript, SQL, HTML e CSS</dd>
+        <dt>Ferramentas</dt>
+        <dd>React, Next.js, Three.js, GSAP, Tailwind CSS, PostgreSQL e Git</dd>
+        <dt>Aprofundando</dt>
+        <dd>Python, APIs REST, IA generativa e engenharia de prompts</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Cursos</h2>
+      <div>
+      <p>
+        AI-900 - Fundamentos de IA no Azure (16 horas)<br />
+        <span class="when">Escola Virtual, Fundação Bradesco, com a Microsoft. Concluído em dezembro de 2026, aproveitamento de 90%</span>
+      </p>
+      <p style="margin-top: 1.5mm">
+        Inteligência Artificial para Pequenas e Médias Empresas<br />
+        <span class="when">Escola Virtual, Fundação Bradesco. Concluído em outubro de 2025</span>
+      </p>
+      <p style="margin-top: 1.5mm">
+        Banco de Dados (trilha de 38 horas), em andamento<br />
+        Linguagem de Programação Python - Básico, iniciado<br />
+        <span class="when">Escola Virtual, Fundação Bradesco. 2026</span>
+      </p>
+      <p style="margin-top: 1.5mm">
+        Trilha de estudos: Soluções de IA no GitHub, FluêncIA em Inteligência Artificial, Ética na Era da IA e Introdução à Gestão de Projetos<br />
+        <span class="when">Escola Virtual, Fundação Bradesco</span>
+      </p>
+      </div>
+    </section>
+  </body>
+</html>
