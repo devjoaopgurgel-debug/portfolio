@@ -687,56 +687,42 @@ dialog::backdrop {
 }
 .intro #intro,
 #intro.leaving {
-  display: block;
+  display: grid;
+  place-items: center;
   position: fixed;
   inset: 0;
   z-index: 50;
   background: #000;
-  color: #bdbdbd;
-  font-size: 13px;
-  letter-spacing: 0.02em;
+  color: #f4f3ef;
   cursor: pointer;
   overflow: hidden;
 }
 .intro body {
   overflow: hidden;
 }
-#intro canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
 #intro.leaving {
   pointer-events: none;
-  animation: intro-out 0.6s cubic-bezier(0.6, 0, 0.2, 1) forwards;
 }
-@keyframes intro-out {
-  to {
-    opacity: 0;
-  }
-}
-.intro-name {
-  position: absolute;
-  inset: 0;
+.intro-in {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  color: #f4f3ef;
-  pointer-events: none;
-  font-size: min(9.4vw, 150px);
+}
+.intro-mark {
+  width: min(24vw, 112px);
+  height: auto;
+  margin-bottom: clamp(22px, 3vw, 34px);
+  fill: none;
+  stroke: #f4f3ef;
+  stroke-width: 1.5;
+  overflow: visible;
+}
+.intro-name {
+  font-size: min(12vw, 124px);
   font-weight: 500;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.07em;
   line-height: 1;
-  text-shadow:
-    0 0 40px #000,
-    0 0 90px #000c;
-  transition:
-    transform 1.1s cubic-bezier(0.55, 0, 0.2, 1),
-    opacity 0.8s,
-    filter 1s;
 }
 .intro-line {
   display: block;
@@ -745,13 +731,11 @@ dialog::backdrop {
 }
 .intro-line > * {
   display: block;
-  transform: translateY(105%);
-  transition: transform 1s cubic-bezier(0.2, 0.75, 0.15, 1);
 }
 .intro-line em {
-  font-size: 1.22em;
+  font-size: 1.2em;
   line-height: 0.95;
-  transition-delay: 0.1s;
+  padding: 0 0.06em 0.14em;
   background: linear-gradient(
       100deg,
       #c9ced6 20%,
@@ -762,109 +746,119 @@ dialog::backdrop {
     )
     0 0 / 300% 100% text;
   color: transparent;
-  text-shadow: none;
-  padding: 0 0.06em 0.14em;
-}
-.named .intro-line > * {
-  transform: none;
-}
-.named .intro-line em {
-  animation: sheen 1.8s 0.4s cubic-bezier(0.3, 0.2, 0.2, 1) both;
-}
-@keyframes sheen {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
-  }
 }
 .intro-tag {
-  display: block;
-  margin-top: 2.2em;
+  margin-top: clamp(20px, 2.4vw, 30px);
   font-size: 12px;
-  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.42em;
   color: #c3d2ea;
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity 0.7s 0.45s,
-    transform 0.7s 0.45s;
 }
-.named .intro-tag {
-  opacity: 1;
-  transform: none;
-}
-.pushing .intro-name {
-  transform: scale(2.4);
-  opacity: 0;
-  filter: blur(10px);
-}
-.flat .intro-name {
-  text-shadow: none;
-}
-.intro-foot {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  bottom: 38px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font-variant-numeric: tabular-nums;
-  transition: opacity 0.5s;
-}
-.pushing .intro-foot,
-.pushing .intro-skip {
-  opacity: 0;
-}
-.intro-bar {
-  flex: 1;
-  height: 1px;
-  background: #222;
-  position: relative;
-  overflow: hidden;
-}
-.intro-bar i {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #555, #cfd6e0 70%, var(--blue));
-  transform-origin: left;
-  transform: scaleX(var(--p, 0));
-}
-.intro-skip {
-  position: absolute;
-  top: 28px;
-  right: 7%;
-  border: 1px solid #333;
-  border-radius: 40px;
-  padding: 10px 16px;
-  font-size: 13px;
-  color: #ddd;
-  background: #0008;
-  transition: opacity 0.4s;
-}
-.intro-skip svg {
-  width: 15px;
-  height: 15px;
-}
-.intro-skip:hover {
-  border-color: #aaa;
-  color: #fff;
+@media (prefers-reduced-motion: no-preference) {
+  .intro-mark {
+    animation: mark-in 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .intro-mark ellipse {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.9s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  }
+  .intro-mark ellipse:nth-child(1) {
+    animation-delay: 0.00s;
+  }
+  .intro-mark ellipse:nth-child(2) {
+    animation-delay: 0.03s;
+  }
+  .intro-mark ellipse:nth-child(3) {
+    animation-delay: 0.06s;
+  }
+  .intro-mark ellipse:nth-child(4) {
+    animation-delay: 0.09s;
+  }
+  .intro-mark ellipse:nth-child(5) {
+    animation-delay: 0.12s;
+  }
+  .intro-mark ellipse:nth-child(6) {
+    animation-delay: 0.15s;
+  }
+  .intro-mark ellipse:nth-child(7) {
+    animation-delay: 0.18s;
+  }
+  .intro-mark ellipse:nth-child(8) {
+    animation-delay: 0.21s;
+  }
+  .intro-mark ellipse:nth-child(9) {
+    animation-delay: 0.24s;
+  }
+  .intro-mark ellipse:nth-child(10) {
+    animation-delay: 0.27s;
+  }
+  .intro-line > * {
+    animation: line-up 0.8s 0.3s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+  }
+  .intro-line em {
+    animation:
+      line-up 0.8s 0.4s cubic-bezier(0.2, 0.75, 0.15, 1) both,
+      sheen 1.6s 0.6s cubic-bezier(0.3, 0.2, 0.2, 1) both;
+  }
+  .intro-tag {
+    animation: tag-in 0.6s 0.7s both;
+  }
+  #intro.leaving {
+    animation: lift 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  }
+  #intro.leaving .intro-in {
+    animation: drift 0.6s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  }
+  @keyframes mark-in {
+    from {
+      opacity: 0;
+      transform: rotate(-120deg) scale(0.6);
+    }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes line-up {
+    from {
+      transform: translateY(105%);
+    }
+  }
+  @keyframes sheen {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+  @keyframes tag-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes lift {
+    to {
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes drift {
+    to {
+      opacity: 0;
+      transform: translateY(-60px);
+    }
+  }
 }
 @media (max-width: 760px) {
   .intro-name {
-    font-size: 16vw;
+    font-size: 15vw;
   }
   .intro-tag {
     font-size: 10px;
     letter-spacing: 0.3em;
-  }
-  .intro-foot {
-    bottom: 26px;
-    font-size: 12px;
   }
 }
 
