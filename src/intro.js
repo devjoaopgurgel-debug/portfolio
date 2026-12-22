@@ -39,7 +39,7 @@ export const introDone = new Promise((resolve) => {
     setTimeout(() => {
       scene?.dispose();
       intro.remove();
-    }, 1000);
+    }, 700);
     resolve();
   }
   function onKey(e) {
@@ -49,6 +49,9 @@ export const introDone = new Promise((resolve) => {
     scene?.resize();
   }
   skip.onclick = finish;
+
+  // The visitor already waited for a slow page: show the site, not an opening.
+  if (performance.now() > 2500 && !/[?&]intro/.test(location.search)) return finish();
   intro.addEventListener("click", (e) => !skip.contains(e.target) && finish());
   addEventListener("keydown", onKey);
   addEventListener("resize", onResize);
@@ -75,11 +78,11 @@ export const introDone = new Promise((resolve) => {
 
   function textOnly() {
     intro.classList.add("flat");
-    run(calm ? 2.6 : 3.2, calm ? 9 : 2.6, null, 0.35);
+    run(calm ? 1.8 : 2.0, calm ? 9 : 1.5, null, 0.25);
   }
 
   // Never hold the visitor for long, even on a slow connection.
-  if (!(frozen >= 0)) setTimeout(finish, 9000);
+  if (!(frozen >= 0)) setTimeout(finish, 4500);
 
   const gl = (() => {
     try {
@@ -91,12 +94,24 @@ export const introDone = new Promise((resolve) => {
   })();
   if (!gl || navigator.connection?.saveData) return textOnly();
 
+  // On a slow connection the 3D scene arrives late: go straight to the site.
+  let late = false;
+  const wait = setTimeout(
+    () => {
+      if (frozen >= 0) return;
+      late = true;
+      finish();
+    },
+    Math.max(400, 2200 - performance.now()),
+  );
+
   Promise.all([
     import("./intro3d.js"),
     document.fonts?.load("500 100px Inter").catch(() => {}),
   ])
     .then(([{ createIntro }]) => {
-      if (finished) return;
+      clearTimeout(wait);
+      if (finished || late) return;
       scene = createIntro(canvas, { small, calm });
       scene.render(0);
       run(
@@ -106,5 +121,8 @@ export const introDone = new Promise((resolve) => {
         scene.nameAt,
       );
     })
-    .catch(textOnly);
+    .catch(() => {
+      clearTimeout(wait);
+      if (!late) textOnly();
+    });
 });

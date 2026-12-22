@@ -133,11 +133,11 @@ export function createIntro(canvas, { small, calm }) {
 
   // Timeline in seconds.
   const S = calm
-    ? { gather: 2.2, metal: [1.6, 2.6], push: [9, 10], end: 3.4 }
-    : { gather: 2.5, metal: [1.9, 3.0], push: [3.75, 4.75], end: 4.75 };
+    ? { gather: 1.4, metal: [1.0, 1.6], push: [9, 10], end: 2.2 }
+    : { gather: 1.5, metal: [1.1, 1.8], push: [2.2, 2.9], end: 2.9 };
 
   // Once the name shows, the metal steps back so the letters stay readable.
-  const nameAt = calm ? 1.7 : S.push[0] - 1;
+  const nameAt = calm ? 1.0 : S.push[0] - 1;
   let mx = 0,
     my = 0;
   addEventListener("pointermove", (e) => {
