@@ -1,5 +1,7 @@
 // Opening sequence. The 3D scene lives in intro3d.js and is loaded on demand;
 // this file handles timing, the name overlay, skipping and fallbacks.
+window.introReady = true;
+document.documentElement.classList.add("js");
 const root = document.documentElement;
 const intro = document.getElementById("intro");
 

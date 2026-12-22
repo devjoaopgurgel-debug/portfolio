@@ -36,6 +36,19 @@
         )
           document.documentElement.classList.add("intro");
       } catch {}
+      // The opening must never trap the visitor: until intro.js takes over,
+      // a click, a key, a failed script or five seconds uncover the site.
+      const uncover = () => {
+        if (!window.introReady)
+          document.documentElement.classList.remove("intro");
+      };
+      ["click", "keydown"].forEach((type) => addEventListener(type, uncover));
+      addEventListener(
+        "error",
+        (e) => e.target.tagName === "SCRIPT" && uncover(),
+        true,
+      );
+      setTimeout(uncover, 5000);
     </script>
     <script type="application/ld+json">
       {
