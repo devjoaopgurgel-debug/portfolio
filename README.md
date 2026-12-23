@@ -2,6 +2,8 @@
 
 Portfólio em português com projetos interativos, apresentação pessoal, formação e contato direto pelo WhatsApp e GitHub.
 
+**Documentação completa:** [`docs/`](docs/README.md), com todas as partes do site, da abertura e da escultura 3D até a publicação e o domínio.
+
 ## Desenvolvimento
 
 Use Node.js 22.12 ou superior. Execute `npm ci` e `npm run dev`. Para testar a versão otimizada, use `npm run build` e `npm run preview`. O projeto Vite é publicado pela Vercel a partir de `main`, com saída em `dist`. Não usa variáveis de ambiente.
